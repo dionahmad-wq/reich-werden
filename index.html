@@ -128,6 +128,11 @@
   .top nav a { color: var(--muted); text-decoration: none; padding: 6px 12px; border-radius: 8px; font-size: .92rem; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
   .top nav a:hover { color: var(--lime); }
   .btn-small { flex: none; }
+  .lang-switch { display: flex; flex: none; border: 2px solid var(--line); border-radius: 8px; overflow: hidden; margin-left: auto; }
+  .lang-switch button { font: inherit; font-size: .72rem; font-weight: 800; letter-spacing: .06em; background: transparent; color: var(--muted); border: 0; padding: 7px 9px; cursor: pointer; line-height: 1; }
+  .lang-switch button[aria-pressed="true"] { background: var(--lime); color: var(--ink); }
+  .lang-switch button:hover { color: var(--text); }
+  .lang-switch button[aria-pressed="true"]:hover { color: var(--ink); }
 
   /* Buttons */
   .btn {
@@ -420,6 +425,9 @@
     .logo { font-size: .95rem; }
   }
   @media (max-width: 459px) {
+    header.top .btn-small { display: none; }
+    .logo { font-size: .95rem; gap: 8px; }
+    .logo svg { width: 30px; height: 30px; }
     .btn-small { padding: 10px; }
     .btn-small .btn-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
     .sticker-2 { left: -8px; }
@@ -455,6 +463,10 @@
       <a href="#projekte">Beispiele</a>
       <a href="#faq">FAQ</a>
     </nav>
+    <div class="lang-switch" role="group" aria-label="Sprache / Language" translate="no">
+      <button type="button" data-lang="de" aria-pressed="true" title="Deutsch">DE</button>
+      <button type="button" data-lang="en" aria-pressed="false" title="English">EN</button>
+    </div>
     <a class="btn btn-wa btn-sm btn-small" data-wa="general" href="#kontakt">
       <svg aria-hidden="true"><use href="#i-mail"/></svg><span class="btn-label">Schreib mir</span>
     </a>
@@ -994,6 +1006,16 @@
 
 <script>
 // ============================================================
+// SPRACHE: Deutsch oder Englisch. Gemerkte Wahl > Browsersprache (Englisch) > Deutsch.
+// ============================================================
+var LANG = (function () {
+  try { const saved = localStorage.getItem("lang"); if (saved === "de" || saved === "en") return saved; } catch (e) {}
+  const nav = (navigator.languages && navigator.languages[0]) || navigator.language || "de";
+  return /^en\b/i.test(nav) ? "en" : "de";
+})();
+function T(de, en) { return LANG === "en" ? en : de; }
+
+// ============================================================
 // CONFIG: Hier kannst du deine Daten ändern.
 // Leere Felder ("") werden auf der Seite einfach weggelassen.
 // ============================================================
@@ -1107,13 +1129,13 @@ const CONFIG = {
     status.className = "form-status " + (ok ? "ok" : "err");
     status.innerHTML = html; status.hidden = false;
   };
-  const mailHint = email ? ' Schreib mir gern direkt an <a href="mailto:' + email + '">' + email + '</a>.' : "";
+  const mailHint = () => email ? T(" Schreib mir gern direkt an ", " Feel free to email me directly at ") + '<a href="mailto:' + email + '">' + email + '</a>.' : "";
   form.addEventListener("submit", async ev => {
     ev.preventDefault();
     const fields = ["f-name", "f-email", "f-msg"].map(id => document.getElementById(id));
     const invalid = fields.find(f => !f.checkValidity());
     if (invalid) {
-      showStatus(false, invalid.id === "f-email" ? "Bitte gib eine gültige E-Mail-Adresse ein." : "Bitte fülle Name, E-Mail und Nachricht aus.");
+      showStatus(false, invalid.id === "f-email" ? T("Bitte gib eine gültige E-Mail-Adresse ein.", "Please enter a valid email address.") : T("Bitte fülle Name, E-Mail und Nachricht aus.", "Please fill in your name, email and message."));
       invalid.focus();
       return;
     }
@@ -1121,7 +1143,7 @@ const CONFIG = {
     const topic = document.getElementById("f-topic");
     data.anliegen = topic.options[topic.selectedIndex].text;
     const btn = form.querySelector('button[type="submit"]');
-    btn.disabled = true; btn.textContent = "Wird gesendet …";
+    btn.disabled = true; btn.textContent = T("Wird gesendet …", "Sending …");
     try {
       const res = await fetch(endpoint, {
         method: "POST",
@@ -1131,14 +1153,14 @@ const CONFIG = {
       const json = await res.json().catch(() => ({}));
       if (res.ok && String(json.success) === "true") {
         form.reset();
-        showStatus(true, "Danke! Deine Nachricht ist angekommen. Ich melde mich so schnell wie möglich bei dir.");
+        showStatus(true, T("Danke! Deine Nachricht ist angekommen. Ich melde mich so schnell wie möglich bei dir.", "Thanks! Your message has arrived. I'll get back to you as soon as possible."));
       } else {
-        showStatus(false, "Das hat leider nicht geklappt." + mailHint);
+        showStatus(false, T("Das hat leider nicht geklappt.", "Sorry, that didn't work.") + mailHint());
       }
     } catch (e) {
-      showStatus(false, "Keine Verbindung. Bitte versuch es gleich noch einmal." + mailHint);
+      showStatus(false, T("Keine Verbindung. Bitte versuch es gleich noch einmal.", "No connection. Please try again in a moment.") + mailHint());
     } finally {
-      btn.disabled = false; btn.textContent = "Nachricht senden";
+      btn.disabled = false; btn.textContent = T("Nachricht senden", "Send message");
     }
   });
 
@@ -1146,21 +1168,23 @@ const CONFIG = {
   (function () {
     const card = document.getElementById("finder-card");
     if (!card) return;
+    const L = v => Array.isArray(v) ? (LANG === "en" ? v[1] : v[0]) : v;
     const BRANCHEN = {
-      imbiss:   { label: "Imbiss / Restaurant", emo: "🥙", karte: "deine Speisekarte", fotos: "dein Essen" },
-      baecker:  { label: "Bäckerei / Café", emo: "🥐", karte: "dein Sortiment und deine Preise", fotos: "Brot, Kuchen und Laden" },
-      barber:   { label: "Barbershop / Friseur", emo: "💈", karte: "deine Preisliste", fotos: "Schnitte und Laden" },
-      handwerk: { label: "Handwerker", emo: "🔧", karte: "deine Leistungen und Preise", fotos: "fertige Arbeiten" },
-      nachhilfe:{ label: "Nachhilfe", emo: "📚", karte: "deine Fächer und Preise", fotos: "Räume und Team" },
-      verein:   { label: "Moschee / Verein", emo: "🕌", karte: "deine Angebote und Termine", fotos: "Räume und Veranstaltungen" },
-      andere:   { label: "Etwas anderes", emo: "✨", karte: "dein Angebot und deine Preise", fotos: "deinen Laden" }
+      imbiss:   { label: ["Imbiss / Restaurant", "Snack bar / restaurant"], emo: "🥙", karte: ["deine Speisekarte", "your menu"], fotos: ["dein Essen", "your food"] },
+      baecker:  { label: ["Bäckerei / Café", "Bakery / café"], emo: "🥐", karte: ["dein Sortiment und deine Preise", "your products and prices"], fotos: ["Brot, Kuchen und Laden", "bread, cakes and your shop"] },
+      barber:   { label: ["Barbershop / Friseur", "Barbershop / hair salon"], emo: "💈", karte: ["deine Preisliste", "your price list"], fotos: ["Schnitte und Laden", "haircuts and your shop"] },
+      handwerk: { label: ["Handwerker", "Trades / crafts"], emo: "🔧", karte: ["deine Leistungen und Preise", "your services and prices"], fotos: ["fertige Arbeiten", "finished work"] },
+      nachhilfe:{ label: ["Nachhilfe", "Tutoring"], emo: "📚", karte: ["deine Fächer und Preise", "your subjects and prices"], fotos: ["Räume und Team", "rooms and team"] },
+      verein:   { label: ["Moschee / Verein", "Mosque / association"], emo: "🕌", karte: ["deine Angebote und Termine", "your activities and dates"], fotos: ["Räume und Veranstaltungen", "rooms and events"] },
+      andere:   { label: ["Etwas anderes", "Something else"], emo: "✨", karte: ["dein Angebot und deine Preise", "your offer and prices"], fotos: ["deinen Laden", "your shop"] }
     };
+    const YES = () => T("Ja", "Yes"), NO = () => T("Nein", "No");
     const steps = [
-      { key: "branche", q: () => "Was für einen Laden hast du?", hint: () => "", opts: () => Object.entries(BRANCHEN).map(([v, b]) => [v, b.emo, b.label]), two: true },
-      { key: "karte", q: b => "Sollen Kunden online sehen, was es bei dir gibt und was es kostet?", hint: b => "Also " + BRANCHEN[b].karte + ".", opts: () => [["ja", "👍", "Ja"], ["nein", "✋", "Nein"], ["egal", "🤷", "Weiß nicht"]] },
-      { key: "fotos", q: () => "Willst du Fotos zeigen?", hint: b => "Zum Beispiel " + BRANCHEN[b].fotos + ".", opts: () => [["ja", "📸", "Ja"], ["nein", "✋", "Nein"]] },
-      { key: "wa", q: () => "Sollen Kunden dir direkt per WhatsApp schreiben können?", hint: () => "Für Termine, Bestellungen oder Fragen.", opts: () => [["ja", "💬", "Ja"], ["nein", "✋", "Nein"]] },
-      { key: "aenderung", q: () => "Wie oft ändert sich bei dir etwas?", hint: () => "Öffnungszeiten, Preise, Angebote.", opts: () => [["oft", "🔄", "Oft"], ["selten", "🧘", "Selten"]] }
+      { key: "branche", q: () => T("Was für einen Laden hast du?", "What kind of shop do you have?"), hint: () => "", opts: () => Object.entries(BRANCHEN).map(([v, b]) => [v, b.emo, L(b.label)]), two: true },
+      { key: "karte", q: b => T("Sollen Kunden online sehen, was es bei dir gibt und was es kostet?", "Should customers see online what you offer and what it costs?"), hint: b => T("Also ", "So ") + L(BRANCHEN[b].karte) + ".", opts: () => [["ja", "👍", YES()], ["nein", "✋", NO()], ["egal", "🤷", T("Weiß nicht", "Not sure")]] },
+      { key: "fotos", q: () => T("Willst du Fotos zeigen?", "Do you want to show photos?"), hint: b => T("Zum Beispiel ", "For example ") + L(BRANCHEN[b].fotos) + ".", opts: () => [["ja", "📸", YES()], ["nein", "✋", NO()]] },
+      { key: "wa", q: () => T("Sollen Kunden dir direkt per WhatsApp schreiben können?", "Should customers be able to message you on WhatsApp?"), hint: () => T("Für Termine, Bestellungen oder Fragen.", "For appointments, orders or questions."), opts: () => [["ja", "💬", YES()], ["nein", "✋", NO()]] },
+      { key: "aenderung", q: () => T("Wie oft ändert sich bei dir etwas?", "How often does something change for you?"), hint: () => T("Öffnungszeiten, Preise, Angebote.", "Opening hours, prices, offers."), opts: () => [["oft", "🔄", T("Oft", "Often")], ["selten", "🧘", T("Selten", "Rarely")]] }
     ];
     let i = 0; const a = {};
     const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -1169,8 +1193,8 @@ const CONFIG = {
     function showStep() {
       const st = steps[i], b = a.branche || "andere";
       card.innerHTML =
-        '<div class="finder-top"><span>Frage ' + (i + 1) + " von " + steps.length + "</span>" +
-        (i > 0 ? '<button type="button" class="finder-back">← Zurück</button>' : "<span></span>") + "</div>" +
+        '<div class="finder-top"><span>' + T("Frage ", "Question ") + (i + 1) + T(" von ", " of ") + steps.length + "</span>" +
+        (i > 0 ? '<button type="button" class="finder-back">' + T("← Zurück", "← Back") + '</button>' : "<span></span>") + "</div>" +
         '<div class="finder-bar"><span style="width:' + Math.round(i / steps.length * 100) + '%"></span></div>' +
         '<p class="finder-q">' + esc(st.q(b)) + "</p>" +
         (st.hint(b) ? '<p class="finder-hint">' + esc(st.hint(b)) + "</p>" : "") +
@@ -1189,34 +1213,35 @@ const CONFIG = {
       const B = BRANCHEN[a.branche] || BRANCHEN.andere;
       const reasons = [];
       let score = 0;
-      if (a.karte === "ja") { score += 1; reasons.push("Du willst " + B.karte + " online zeigen. Dafür ist im Standard Platz."); }
+      if (a.karte === "ja") { score += 1; reasons.push(T("Du willst " + L(B.karte) + " online zeigen. Dafür ist im Standard Platz.", "You want to show " + L(B.karte) + " online. Standard has room for that.")); }
       if (a.karte === "egal") score += .5;
-      if (a.fotos === "ja") { score += 1; reasons.push("Du willst Fotos zeigen. Die Galerie gibt es im Standard."); }
-      if (a.wa === "ja") { score += 1; reasons.push("Kunden sollen dir per WhatsApp schreiben. Der Button ist im Standard drin."); }
+      if (a.fotos === "ja") { score += 1; reasons.push(T("Du willst Fotos zeigen. Die Galerie gibt es im Standard.", "You want to show photos. The gallery comes with Standard.")); }
+      if (a.wa === "ja") { score += 1; reasons.push(T("Kunden sollen dir per WhatsApp schreiben. Der Button ist im Standard drin.", "Customers should be able to message you on WhatsApp. The button is included in Standard.")); }
       const pkg = score >= 1 ? "standard" : "starter";
       if (pkg === "starter") {
-        reasons.push("Deine Kunden müssen vor allem wissen, wo und wann. Das deckt Starter komplett ab.");
-        if (a.karte === "egal") reasons.push("Bei der Preisliste bist du unsicher? Dann fang klein an. Upgrade auf Standard geht später für 179 €.");
+        reasons.push(T("Deine Kunden müssen vor allem wissen, wo und wann. Das deckt Starter komplett ab.", "Your customers mainly need to know where and when. Starter covers that completely."));
+        if (a.karte === "egal") reasons.push(T("Bei der Preisliste bist du unsicher? Dann fang klein an. Upgrade auf Standard geht später für 179 €.", "Not sure about the price list? Then start small. You can upgrade to Standard later for 179 €."));
       }
-      const P = pkg === "standard" ? { name: "Standard", price: "299 € einmalig" } : { name: "Starter", price: "149 € einmalig" };
+      const P = pkg === "standard" ? { name: "Standard", price: T("299 € einmalig", "299 € one-time") } : { name: "Starter", price: T("149 € einmalig", "149 € one-time") };
       card.innerHTML =
-        '<div class="finder-top"><span>Dein Ergebnis</span><button type="button" class="finder-back">← Zurück</button></div>' +
+        '<div class="finder-top"><span>' + T("Dein Ergebnis", "Your result") + '</span><button type="button" class="finder-back">' + T("← Zurück", "← Back") + '</button></div>' +
         '<div class="finder-bar"><span style="width:100%"></span></div>' +
-        '<div class="finder-result"><span class="pkg">' + B.emo + " Für dich passt</span>" +
+        '<div class="finder-result"><span class="pkg">' + B.emo + T(" Für dich passt", " Best fit for you") + "</span>" +
         "<h4>" + P.name + "</h4><div class=\"price-line\">" + P.price + "</div>" +
         "<ul>" + reasons.map(t => "<li>" + esc(t) + "</li>").join("") + "</ul>" +
-        (a.aenderung === "oft" ? '<div class="finder-extra"><strong>Tipp:</strong> Bei dir ändert sich oft etwas. Mit der <strong>Pflege für 19 € im Monat</strong> trage ich Änderungen für dich ein, du schreibst mir einfach.</div>' : "") +
-        '<div class="finder-actions"><a class="btn btn-wa" href="#contact-form" id="finder-cta">Vorschau für ' + P.name + " anfragen</a>" +
-        '<button type="button" class="finder-back" id="finder-restart">Nochmal</button></div></div>';
+        (a.aenderung === "oft" ? '<div class="finder-extra">' + T('<strong>Tipp:</strong> Bei dir ändert sich oft etwas. Mit der <strong>Pflege für 19 € im Monat</strong> trage ich Änderungen für dich ein, du schreibst mir einfach.', '<strong>Tip:</strong> Things change often for you. With the <strong>care plan for 19 € a month</strong> I make the changes for you, you just message me.') + '</div>' : "") +
+        '<div class="finder-actions"><a class="btn btn-wa" href="#contact-form" id="finder-cta">' + T("Vorschau für " + P.name + " anfragen", "Request a " + P.name + " preview") + "</a>" +
+        '<button type="button" class="finder-back" id="finder-restart">' + T("Nochmal", "Start over") + '</button></div></div>';
       card.querySelector(".finder-back").addEventListener("click", () => { i = steps.length - 1; showStep(); });
       card.querySelector("#finder-restart").addEventListener("click", () => { i = 0; for (const k in a) delete a[k]; showStep(); keepInView(); });
       card.querySelector("#finder-cta").addEventListener("click", () => {
         const topic = document.getElementById("f-topic"), msg = document.getElementById("f-msg");
         if (topic) topic.value = pkg;
-        if (msg && !msg.value.trim()) msg.value = "Hallo, laut Paket-Finder passt " + P.name + " zu mir. Ich habe: " + B.label + ".\n\n";
+        if (msg && !msg.value.trim()) msg.value = T("Hallo, laut Paket-Finder passt " + P.name + " zu mir. Ich habe: " + L(B.label) + ".\n\n", "Hi, according to the package finder " + P.name + " fits me. I have: " + L(B.label) + ".\n\n");
         setTimeout(() => document.getElementById("f-name").focus({ preventScroll: true }), 400);
       });
     }
+    window.__finderRender = () => (i < steps.length ? showStep() : showResult());
     showStep();
   })();
 
@@ -1265,6 +1290,272 @@ const CONFIG = {
   } else {
     fab.hidden = true;
   }
+})();
+
+// ============================================================
+// SPRACHUMSCHALTER: Wörterbuch Deutsch → Englisch.
+// Neue Texte auf der Seite hier mit englischer Übersetzung ergänzen.
+// ============================================================
+const I18N_EN = {
+"Leistungen": "Services",
+"Preise": "Prices",
+"Ablauf": "Process",
+"Beispiele": "Examples",
+"Schreib mir": "Message me",
+"Aus Salzgitter. Für ganz Deutschland.": "From Salzgitter. For all of Germany.",
+"Dein Laden.": "Your shop.",
+"Ich baue schnelle Webseiten für kleine Läden": "I build fast websites for small shops",
+"ganz Deutschland": "Germany",
+"in": "across",
+". Damit neue Kunden dich finden und sehen, wann du offen hast.": ". So new customers can find you and see when you're open.",
+"Kostenlose Vorschau anfragen": "Request a free preview",
+"Preise ansehen": "See prices",
+"Vorschau": "preview",
+"ab 149 €": "from 149 €",
+"Dein Laden": "Your shop",
+"Hauptstraße 1 · Deine Stadt": "Main Street 1 · Your town",
+"Heute": "Today",
+"Geöffnet": "Open",
+"Mo – Fr": "Mon – Fri",
+"Sa": "Sat",
+"WhatsApp schreiben": "Message on WhatsApp",
+"Imbisse": "Snack bars",
+"Bäckereien": "Bakeries",
+"Friseure": "Hair salons",
+"Moscheegemeinden": "Mosques",
+"Nachhilfe": "Tutoring",
+"Handwerker": "Tradespeople",
+"Festpreis, einmalig": "fixed price, one-time",
+"für deine Vorschau": "for your preview",
+"ca. 1 Woche": "approx. 1 week",
+"bis deine Seite online ist": "until your site is live",
+"überall": "anywhere",
+"in Deutschland, alles online": "in Germany, all online",
+"Warum?": "Why?",
+"Wer dich googelt, soll dich": "Anyone who googles you should",
+"finden.": "find you.",
+"Bevor jemand einen neuen Laden ausprobiert, checkt er ihn kurz auf dem Handy. Dann sollte er dort was finden.": "Before trying a new shop, people check it on their phone first. They should find something there.",
+"Bei Google auftauchen": "Show up on Google",
+"Wer „Döner in der Nähe“ oder „Barber + deine Stadt“ sucht, kann direkt bei dir landen.": "Anyone searching “kebab near me” or “barber + your town” can land right on your page.",
+"Immer aktuell": "Always up to date",
+"Öffnungszeiten, Speisekarte, Preise: alles an einem Ort. Spart dir Anrufe wie „Habt ihr offen?“.": "Opening hours, menu, prices: all in one place. Saves you calls like “Are you open?”.",
+"Erster Eindruck zählt": "First impressions count",
+"Wer dich noch nicht kennt, entscheidet nach dem, was er online sieht.": "People who don't know you yet decide based on what they see online.",
+"Immer": "Always",
+"dabei": "included",
+"Egal welches Paket.": "Whichever package you choose.",
+"Fürs Handy gemacht": "Made for phones",
+"Sieht auf jedem Handy gut aus. Da sind deine Kunden.": "Looks good on every phone. That's where your customers are.",
+"Schnell geladen": "Loads fast",
+"Kein schwerer Baukasten. Lädt auch bei schlechtem Netz schnell.": "No heavy website builder. Loads quickly even on a weak connection.",
+"Bereit für Google": "Ready for Google",
+"Saubere Struktur für Suchmaschinen und eine schöne Vorschau beim Teilen in WhatsApp.": "Clean structure for search engines and a nice preview when shared on WhatsApp.",
+"Sicher verschlüsselt": "Securely encrypted",
+"HTTPS mit Schloss-Symbol im Browser.": "HTTPS with the padlock in the browser.",
+"Ohne Cookie-Banner": "No cookie banner",
+"Keine Tracker, kein Cookie-Banner. Diese Seite hier hat auch keins.": "No trackers, no cookie banner. This site doesn't have one either.",
+"Persönlicher Ansprechpartner": "Personal contact",
+"Du schreibst direkt mit mir. Egal wo in Deutschland du bist.": "You talk to me directly. Wherever you are in Germany.",
+"Für wen": "Who it's for",
+"Für kleine Läden.": "For small shops.",
+"Überall.": "Everywhere.",
+"Dönerläden & Imbisse": "Kebab shops & snack bars",
+"Nicht dabei? Schreib mir trotzdem.": "Not listed? Message me anyway.",
+"Feste Preise": "Fixed prices",
+"Du weißt vorher, was es kostet. Extra kommt nur die Domain.": "You know the cost upfront. Only the domain is extra.",
+"einmalig": "one-time",
+"Einseitige Webseite": "One-page website",
+"Infos über deinen Laden": "Info about your shop",
+"Öffnungszeiten": "Opening hours",
+"Kontakt & Anruf-Button": "Contact & call button",
+"Karte mit Anfahrt": "Map with directions",
+"Sieht auf dem Handy top aus": "Looks great on phones",
+"Starter anfragen": "Ask about Starter",
+"Mein Tipp": "My pick",
+"Alles aus Starter": "Everything in Starter",
+"Bis zu 4 Bereiche": "Up to 4 sections",
+"Bildergalerie": "Photo gallery",
+"Speisekarte oder Preisliste": "Menu or price list",
+"WhatsApp-Button für deine Kunden": "WhatsApp button for your customers",
+"Standard anfragen": "Ask about Standard",
+"Pflege": "Care plan",
+"/ Monat": "/ month",
+"optional, zu jeder Webseite": "optional, for any website",
+"Neue Öffnungszeiten? Mach ich.": "New opening hours? I'll do it.",
+"Preise geändert? Mach ich.": "Prices changed? I'll do it.",
+"Neue Fotos oder Texte": "New photos or texts",
+"Ich halte alles aktuell": "I keep everything up to date",
+"Du schreibst mir einfach, was neu ist": "Just message me what's new",
+"Pflege anfragen": "Ask about the care plan",
+"Der Unterschied auf einen Blick": "The difference at a glance",
+"Was ist drin?": "What's included?",
+"Umfang": "Scope",
+"1 Seite": "1 page",
+"bis zu 4 Bereiche": "up to 4 sections",
+"Infos, Öffnungszeiten, Kontakt, Karte": "Info, opening hours, contact, map",
+"Anruf-Button": "Call button",
+"Faustregel:": "Rule of thumb:",
+"Wollen deine Kunden vorher sehen, was es bei dir gibt und was es kostet? Dann Standard. Müssen sie nur wissen, wo und wann? Dann reicht Starter.": "Do your customers want to see what you offer and what it costs beforehand? Then Standard. Do they only need to know where and when? Then Starter is enough.",
+"Erst Starter, später mehr?": "Starter first, more later?",
+"Upgrade auf Standard jederzeit für 179 €. Wenn du dir schon sicher bist, ist Standard direkt günstiger.": "Upgrade to Standard any time for 179 €. If you're already sure, going straight for Standard is cheaper.",
+"Unsicher? Finde dein Paket.": "Not sure? Find your package.",
+"5 kurze Fragen, dauert 30 Sekunden.": "5 quick questions, takes 30 seconds.",
+"Hinweis zur Domain:": "About the domain:",
+"Eine eigene Adresse (z. B. dein-laden.de) kostet extra, ca. 1–15 € pro Jahr. Die Domain läuft auf": "Your own address (e.g. your-shop.de) costs extra, about 1–15 € per year. The domain is registered in",
+"deinen Namen": "your name",
+", damit sie dir gehört, nicht mir.": ", so it belongs to you, not me.",
+"Vergleich": "Comparison",
+"Was passt zu": "What fits",
+"dir?": "you?",
+"Drei Wege zur eigenen Seite. Auch was ich": "Three ways to your own website. What I",
+"nicht": "don't",
+"mache, steht hier.": "do is listed here too.",
+"Baukasten": "Website builder",
+"Du baust die Seite selbst": "You build the site yourself",
+"Laufende Gebühren jeden Monat": "Monthly fees",
+"Du machst alles selbst": "You do everything yourself",
+"Viele Vorlagen, aber viel Zeitaufwand": "Lots of templates, but lots of time",
+"Gut, wenn du gern selbst bastelst": "Good if you enjoy DIY",
+"Für kleine Läden": "For small shops",
+"Ich baue die Seite für dich": "I build the site for you",
+"Festpreis ab 149 €, einmalig": "Fixed price from 149 €, one-time",
+"Kostenlose Vorschau vor dem Kauf": "Free preview before you buy",
+"Ich mache alles, du lieferst nur Infos": "I do everything, you just send the info",
+"Persönlich, ein Ansprechpartner": "Personal, one point of contact",
+"Kein Onlineshop, kein Buchungssystem": "No online shop, no booking system",
+"Große Agentur": "Big agency",
+"Ein Team baut die Seite": "A team builds the site",
+"Oft deutlich teurer": "Often much more expensive",
+"Große Projekte wie Shops möglich": "Big projects like online shops possible",
+"Viel Erfahrung und Spezialisten": "Lots of experience and specialists",
+"Für einen kleinen Laden oft zu viel": "Often too much for a small shop",
+"Für einen Onlineshop oder ein Buchungssystem bist du bei einer Agentur oder einem spezialisierten Anbieter besser aufgehoben.": "For an online shop or a booking system, an agency or a specialised provider is a better fit.",
+"So läuft's": "How it works",
+"In 3 Schritten": "In 3 steps,",
+"online": "you're online",
+"Kurz schreiben": "Send a quick message",
+"Name vom Laden und was du brauchst. Ein paar Sätze reichen.": "Your shop's name and what you need. A few sentences are enough.",
+"Kostenlose Vorschau": "Free preview",
+"Ich bau dir eine Vorschau und schick dir den Link. Schau sie dir in Ruhe an.": "I build you a preview and send you the link. Take your time to look at it.",
+"Du entscheidest": "You decide",
+"Gefällt sie dir, zahlst du und sie geht online. Gefällt sie dir nicht, zahlst du nichts.": "If you like it, you pay and it goes live. If you don't, you pay nothing.",
+"Schau, was": "See what's",
+"geht": "possible",
+"Ich fang gerade erst an. Damit du siehst, was möglich ist, hab ich Seiten für": "I'm just getting started. To show you what's possible, I built sites for",
+"erfundene Läden": "made-up shops",
+"gebaut. Tipp drauf.": "– tap one to have a look.",
+"Beispiel": "Example",
+"Dunkles, edles Design mit Preisliste, Galerie, Öffnungszeiten mit „Jetzt geöffnet“-Anzeige und WhatsApp-Button.": "Dark, classy design with price list, gallery, opening hours with a live “open now” label and a WhatsApp button.",
+"Beispiel ansehen →": "View example →",
+"Imbiss & Grill": "Snack bar & grill",
+"Speisekarte zum Durchtippen nach Kategorien, Halal-Hinweis, Öffnungszeiten und Bestell-Buttons.": "Tappable menu by category, halal note, opening hours and order buttons.",
+"Bäckerei": "Bakery",
+"Helles, freundliches Design mit Sortiment, Frühstücksangebot und Öffnungszeiten.": "Bright, friendly design with products, breakfast offer and opening hours.",
+"Kreativ-Agentur": "Creative agency",
+"Zeigt, was technisch geht: bewegter 3D-Hintergrund, eigener Mauszeiger, Galerie zum Seitwärts-Scrollen und Text, der beim Scrollen erscheint.": "Shows what's technically possible: animated 3D background, custom cursor, sideways-scrolling gallery and text that appears as you scroll.",
+"Dein Laden?": "Your shop?",
+"Hier kommt das erste echte Kundenprojekt hin.": "This is where the first real client project goes.",
+"Vorschau anfragen →": "Request a preview →",
+"Bewertungen": "Reviews",
+"Das sagen meine Kunden": "What my clients say",
+"Alle Bewertungen auf Google": "All reviews on Google",
+"Kunde? Bewerte mich auf Google": "Client? Review me on Google",
+"Wie würde deine Seite aussehen?": "What would your site look like?",
+"Schreib mir, was für einen Laden du hast. Die Vorschau kostet nichts.": "Tell me what kind of shop you have. The preview is free.",
+"Fragen?": "Questions?",
+"Ich wohne nicht in der Nähe. Geht das trotzdem?": "I don't live nearby. Does that still work?",
+"Ja. Alles läuft online, per E-Mail, Instagram oder Videocall: Du schickst mir Infos und Fotos, ich schicke dir den Link zur Vorschau. Treffen musst du mich dafür nicht. Wenn du in der Nähe von Salzgitter oder Braunschweig bist, können wir uns aber auch persönlich treffen.": "Yes. Everything happens online, by email, Instagram or video call: you send me info and photos, I send you the link to your preview. You don't need to meet me for that. If you're near Salzgitter or Braunschweig, we can also meet in person.",
+"Was brauchst du von mir?": "What do you need from me?",
+"Dein Logo (falls vorhanden), ein paar Fotos von deinem Laden oder deinen Produkten, deine Öffnungszeiten, Adresse und Telefonnummer und ein paar Sätze über dich. Fotos kannst du einfach mit dem Handy machen und mir per E-Mail schicken. Bei den Texten helfe ich dir gern.": "Your logo (if you have one), a few photos of your shop or products, your opening hours, address and phone number, and a few sentences about you. Photos can simply be taken with your phone and emailed to me. I'm happy to help with the texts.",
+"Wie lange dauert es?": "How long does it take?",
+"Wenn ich alles von dir habe, rechne mit ungefähr einer Woche bis zur fertigen Seite. Die Vorschau bekommst du schon vorher.": "Once I have everything from you, expect about a week until your site is finished. You'll get the preview before that.",
+"Was ist mit der Domain?": "What about the domain?",
+"Die Domain (deine Internetadresse, z. B. dein-laden.de) kostet je nach Endung ca. 1–15 € pro Jahr und ist nicht im Preis enthalten. Sie läuft auf deinen Namen, damit sie immer dir gehört. Ich helfe dir beim Einrichten.": "The domain (your web address, e.g. your-shop.de) costs about 1–15 € per year depending on the ending and isn't included in the price. It's registered in your name so it always belongs to you. I'll help you set it up.",
+"Kann ich später etwas ändern?": "Can I change things later?",
+"Klar. Mit der Pflege für 19 € im Monat ändere ich Öffnungszeiten, Preise, Fotos und Texte für dich. Du schreibst mir einfach, was neu ist. Ohne Pflege kannst du Änderungen auch einzeln bei mir anfragen.": "Sure. With the care plan for 19 € a month I update opening hours, prices, photos and texts for you. Just message me what's new. Without the care plan you can also request changes individually.",
+"Kann ich später von Starter auf Standard wechseln?": "Can I switch from Starter to Standard later?",
+"Ja, jederzeit. Das Upgrade kostet 179 €, dafür baue ich deine Seite aus: mehr Bereiche, Galerie, Speisekarte oder Preisliste und WhatsApp-Button. Ehrlich gesagt: Wenn du schon weißt, dass du das alles willst, nimm gleich Standard für 299 €. Das ist günstiger als Starter plus Upgrade.": "Yes, any time. The upgrade costs 179 € and I expand your site: more sections, gallery, menu or price list and WhatsApp button. To be honest: if you already know you want all that, go straight for Standard at 299 €. That's cheaper than Starter plus upgrade.",
+"Kontakt": "Contact",
+"Schreib": "Message",
+"mir": "me",
+"Über das Formular, per E-Mail": "Via the form, by email",
+"oder per Instagram-DM": "or via Instagram DM",
+". Ich melde mich so schnell wie möglich. Ich arbeite deutschlandweit. In der Nähe von Salzgitter und Braunschweig können wir uns auch persönlich treffen.": ". I'll get back to you as soon as possible. I work all over Germany. Near Salzgitter and Braunschweig we can also meet in person.",
+"E-Mail schreiben": "Send an email",
+"Instagram-DM schreiben": "Send an Instagram DM",
+"Lieber direkt per E-Mail?": "Prefer email?",
+"Nachricht schreiben": "Write a message",
+"Dein Name": "Your name",
+"Deine E-Mail-Adresse": "Your email address",
+"(Name und Ort, optional)": "(name and town, optional)",
+"Worum geht's?": "What's it about?",
+"Starter-Paket (149 €)": "Starter package (149 €)",
+"Standard-Paket (299 €)": "Standard package (299 €)",
+"Pflege (19 € / Monat)": "Care plan (19 € / month)",
+"Allgemeine Frage": "General question",
+"Deine Nachricht": "Your message",
+"Bitte leer lassen": "Please leave empty",
+"Deine Angaben nutze ich nur, um deine Anfrage zu beantworten. Mehr dazu in der": "I only use your details to answer your request. More in the",
+"Datenschutzerklärung": "privacy policy (in German)",
+"Nachricht senden": "Send message",
+"Einfache, schnelle Webseiten für kleine Läden und Betriebe": "Simple, fast websites for small shops and businesses",
+"Seite": "Site",
+"Paket-Finder": "Package finder",
+"Kontaktformular": "Contact form",
+"Rechtliches": "Legal",
+"Impressum": "Legal notice",
+"Datenschutz": "Privacy",
+"Keine Cookies, kein Tracking.": "No cookies, no tracking.",
+"Zum Seitenanfang": "Back to top",
+"Hauptnavigation": "Main navigation",
+"Auf einen Blick": "At a glance",
+"ja": "yes",
+"nein": "no",
+"z. B. Barbershop, Lebenstedt": "e.g. Barbershop, Lebenstedt",
+"Was für ein Laden ist es und was soll auf die Webseite?": "What kind of shop is it and what should be on the website?",
+"Instagram (Beispiel)": "Instagram (example)"
+};
+(function () {
+  const META = {
+    de: { title: document.title, desc: (document.querySelector('meta[name="description"]') || {}).content },
+    en: { title: "Websites for small shops across Germany | Webdesign Salzgitter", desc: "Fast, simple websites for small shops across Germany: barbershops, snack bars, bakeries & more. Fixed prices from 149 €. Free preview first, then you decide." }
+  };
+  const ATTRS = ["placeholder", "aria-label", "alt", "title"];
+  const orig = new WeakMap(), origAttr = new WeakMap();
+  const norm = t => t.replace(/\s+/g, " ").trim();
+  const skip = el => !el || el.closest("script,style,svg,noscript,[translate='no']");
+  function apply(lang) {
+    const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    let n;
+    while ((n = w.nextNode())) {
+      if (skip(n.parentElement)) continue;
+      if (!orig.has(n)) orig.set(n, n.nodeValue);
+      const de = orig.get(n), key = norm(de);
+      if (!key) continue;
+      if (lang === "en" && I18N_EN[key]) {
+        const lead = de.match(/^\s*/)[0], trail = de.match(/\s*$/)[0];
+        n.nodeValue = lead + I18N_EN[key] + trail;
+      } else n.nodeValue = de;
+    }
+    document.querySelectorAll("[placeholder],[aria-label],[alt],[title]").forEach(el => {
+      if (el.closest("[translate='no']")) return;
+      if (!origAttr.has(el)) { const o = {}; ATTRS.forEach(a => { if (el.hasAttribute(a)) o[a] = el.getAttribute(a); }); origAttr.set(el, o); }
+      const o = origAttr.get(el);
+      for (const a in o) el.setAttribute(a, lang === "en" && I18N_EN[norm(o[a])] ? I18N_EN[norm(o[a])] : o[a]);
+    });
+    document.documentElement.lang = lang;
+    document.title = META[lang].title;
+    const md = document.querySelector('meta[name="description"]'); if (md && META[lang].desc) md.content = META[lang].desc;
+    document.querySelectorAll(".lang-switch [data-lang]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+  }
+  function setLang(lang, remember) {
+    LANG = lang;
+    if (remember) { try { localStorage.setItem("lang", lang); } catch (e) {} }
+    if (window.__finderRender) window.__finderRender();
+    apply(lang);
+  }
+  document.querySelectorAll(".lang-switch [data-lang]").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang, true)));
+  if (LANG === "en") setLang("en", false);
 })();
 </script>
 </body>

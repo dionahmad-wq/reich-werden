@@ -60,6 +60,7 @@ Beispielseiten für Kundenprojekte und meinen Vermögens- & Zakat-Rechner.
 
 - Kontaktdaten, Name, Instagram, Formular-Adresse und Google-Bewertungen stehen im **`CONFIG`-Objekt** ganz oben im Script von `index.html`. Änderungen daran nur dort machen
 - Leere Felder im `CONFIG` werden auf der Seite automatisch ausgeblendet
+- **Sprachen:** Die Startseite hat einen Umschalter DE/EN. Englische Texte stehen im Wörterbuch `I18N_EN` am Ende des Scripts (deutscher Text → englischer Text). **Jeder neue oder geänderte Text auf der Startseite muss dort mit Übersetzung ergänzt werden.** Texte, die per Script entstehen (Paket-Finder, Formular-Meldungen), sind mit `T("deutsch", "englisch")` geschrieben. Automatik: Browser auf Englisch → Englisch, sonst Deutsch; die Wahl wird im Browser gemerkt (localStorage, kein Cookie). Impressum/Datenschutz und Beispielseiten bleiben Deutsch
 
 ## Ehrlichkeit & Halal
 
