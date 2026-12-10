@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Anfrage-Assistent für Handwerksbetriebe – weniger Tipparbeit, schnellere Antworten</title>
+<meta name="description" content="Jede Kundenanfrage sortiert, fehlende Angaben erkannt, Antwortentwurf fertig. Sie prüfen und senden. Festpreis, Einrichtung in etwa 10 Werktagen.">
+<link rel="canonical" href="https://salzgitter-webdesign.de/anfrage-assistent/">
+<meta property="og:title" content="Anfrage-Assistent für Handwerksbetriebe">
+<meta property="og:description" content="Kundenanfragen sortiert, fehlende Angaben erkannt, Antwortentwurf fertig. Sie prüfen und senden.">
+<meta property="og:url" content="https://salzgitter-webdesign.de/anfrage-assistent/">
+<meta property="og:image" content="https://salzgitter-webdesign.de/og-image.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+:root{--ink:#14202e;--muted:#5d6b7b;--bg:#f6f4ef;--card:#fff;--accent:#1f4e79;--accent2:#c8731d;--line:#e4e0d6;--r:16px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:17px/1.6 -apple-system,"Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+.logo{font-weight:700;letter-spacing:-.01em}.logo span{color:var(--accent2)}
+.btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;border:0;border-radius:12px;padding:13px 22px;font:600 16px inherit;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--accent);border:2px solid var(--accent)}
+header.hero{padding:44px 0 56px}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.08;letter-spacing:-.025em;margin:0 0 18px;max-width:14ch}
+.lead{font-size:20px;color:var(--muted);max-width:56ch}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+section{padding:56px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(26px,3.4vw,36px);letter-spacing:-.02em;margin:0 0 10px}
+.kicker{text-transform:uppercase;font-size:13px;letter-spacing:.12em;color:var(--accent2);font-weight:700}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-top:24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.card h3{margin:0 0 6px;font-size:19px}.card p{margin:0;color:var(--muted)}
+.num{font:700 15px ui-monospace,monospace;color:var(--accent2)}
+.demo{display:grid;gap:18px;grid-template-columns:1fr 1fr;margin-top:24px}
+@media(max-width:760px){.demo{grid-template-columns:1fr}}
+textarea{width:100%;min-height:210px;border:1px solid var(--line);border-radius:12px;padding:14px;font:16px/1.5 inherit;resize:vertical}
+pre{white-space:pre-wrap;background:#f9f8f5;border:1px solid var(--line);border-radius:12px;padding:14px;font:15px/1.5 inherit;margin:10px 0 0;min-height:150px}
+.tag{display:inline-block;border-radius:99px;padding:3px 12px;font-size:14px;font-weight:600;background:#eaf0f6;color:var(--accent);margin-right:6px}
+.tag.hoch{background:#fde8e6;color:#b3261e}.tag.niedrig{background:#e7f4ea;color:#1e7a36}
+.samples{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.samples button{background:#fff;border:1px solid var(--line);border-radius:99px;padding:6px 12px;font:14px inherit;cursor:pointer}
+.price{display:grid;grid-template-columns:1.3fr 1fr;gap:18px;margin-top:24px}@media(max-width:760px){.price{grid-template-columns:1fr}}
+.big{font-size:44px;font-weight:800;letter-spacing:-.03em}
+ul.check{padding:0;list-style:none;margin:14px 0}ul.check li{padding-left:28px;position:relative;margin:6px 0}
+ul.check li:before{content:"✓";position:absolute;left:0;color:#1e7a36;font-weight:700}
+ul.no li:before{content:"–";color:var(--muted)}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:10px 0}
+summary{font-weight:600;cursor:pointer}details p{color:var(--muted);margin:10px 0 0}
+.note{font-size:14px;color:var(--muted)}
+footer{padding:30px 0 50px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+footer a{color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><a class="logo" href="/" style="color:inherit;text-decoration:none">Anfrage<span>·</span>Assistent</a><a class="btn ghost" href="#kontakt">Kontakt</a></nav>
+
+<header class="hero">
+  <div class="kicker">Für Handwerksbetriebe im DACH-Raum</div>
+  <h1>Jede Anfrage sortiert. Jede Antwort vorgeschrieben.</h1>
+  <p class="lead">Der Anfrage-Assistent liest neue Kundenmails, erkennt Notfälle, sieht, was noch fehlt (Adresse, Fotos, Telefonnummer), und legt einen fertigen Antwortentwurf in Ihr Postfach. Sie prüfen den Entwurf und senden ihn selbst ab.</p>
+  <div class="cta"><a class="btn" href="#demo">Live-Demo ausprobieren</a><a class="btn ghost" href="#paket">Preis &amp; Umfang</a></div>
+</header>
+
+<section>
+  <div class="kicker">Das Problem</div>
+  <h2>Anfragen beantworten frisst den Feierabend.</h2>
+  <div class="grid">
+    <div class="card"><h3>Nachfragen kosten Zeit</h3><p>Bei vielen Anfragen fehlt etwas: die Adresse, Fotos, eine Telefonnummer. Jede Rückfrage ist eine weitere Mail, die jemand schreiben muss.</p></div>
+    <div class="card"><h3>Dringendes geht unter</h3><p>Ein Rohrbruch landet zwischen Rechnungsfragen und Bewerbungen und wird vielleicht erst abends gesehen.</p></div>
+    <div class="card"><h3>Immer die gleichen Texte</h3><p>Bestätigungen, Terminanfragen, „Wir melden uns“: Diese Texte werden jede Woche neu getippt.</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="kicker">Die Lösung</div>
+  <h2>Sortieren, Lücken finden, Entwurf schreiben.</h2>
+  <div class="grid">
+    <div class="card"><div class="num">01</div><h3>Einordnen</h3><p>Störung, Angebot, Wartung, Rechnung, Bewerbung: jede Mail bekommt eine Kategorie und eine Priorität. Notfälle stehen oben.</p></div>
+    <div class="card"><div class="num">02</div><h3>Fehlendes erkennen</h3><p>Der Assistent prüft, was für die Kategorie gebraucht wird, und fragt im Entwurf direkt danach.</p></div>
+    <div class="card"><div class="num">03</div><h3>Entwurf ins Postfach</h3><p>Die Antwort liegt im Ordner „Entwürfe“ Ihres E-Mail-Programms, in Ihrem Ton und mit Ihrer Signatur. Automatisch gesendet wird nichts.</p></div>
+  </div>
+</section>
+
+<section id="demo">
+  <div class="kicker">Live-Demo · fiktive Beispieldaten</div>
+  <h2>Probieren Sie es mit einer eigenen Anfrage aus.</h2>
+  <p class="note">Diese Demo läuft komplett in Ihrem Browser. Es werden keine Daten gesendet oder gespeichert.</p>
+  <div class="demo">
+    <div class="card">
+      <div class="samples">
+        <button data-s="0">Notfall</button><button data-s="1">Angebot</button><button data-s="2">Wartung</button><button data-s="3">Unklar</button>
+      </div>
+      <textarea id="in" aria-label="Kundenanfrage"></textarea>
+      <div class="cta" style="margin-top:12px"><button class="btn" id="go">Entwurf erstellen</button></div>
+    </div>
+    <div class="card" aria-live="polite">
+      <div id="tags"></div>
+      <div id="miss" class="note" style="margin-top:8px"></div>
+      <pre id="out">Der Entwurf erscheint hier.</pre>
+    </div>
+  </div>
+</section>
+
+<section id="paket">
+  <div class="kicker">Transparentes Paket</div>
+  <h2>Ein Festpreis ohne Kleingedrucktes.</h2>
+  <div class="price">
+    <div class="card">
+      <h3>Einrichtung „Anfrage-Assistent“</h3>
+      <div class="big">2.000 €</div><div class="note">netto, einmalig · Bezahlung in zwei Teilen: 50 % bei Auftrag, 50 % bei Abnahme</div>
+      <ul class="check">
+        <li>Analyse Ihrer typischen Anfragen (ca. 30 Min. Gespräch)</li>
+        <li>Kategorien, Pflichtangaben und Textbausteine in Ihrem Ton</li>
+        <li>Anbindung an Ihr bestehendes Postfach (IMAP), Entwürfe landen im Ordner „Entwürfe“</li>
+        <li>2 Wochen Testbetrieb mit Feinschliff</li>
+        <li>Kurzanleitung + 30-Minuten-Einweisung</li>
+        <li>Nachbesserung, bis die vereinbarten Kategorien zuverlässig funktionieren</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Optional: Betreuung</h3>
+      <div class="big" style="font-size:32px">149 €<span style="font-size:16px;font-weight:500"> / Monat netto</span></div>
+      <div class="note">monatlich kündbar</div>
+      <ul class="check"><li>Textanpassungen und neue Kategorien</li><li>Kontrolle, ob alles läuft</li></ul>
+      <h3 style="margin-top:18px">Nicht enthalten</h3>
+      <ul class="check no"><li>Automatisches Senden ohne Ihre Prüfung</li><li>Umsatz- oder Auftragsgarantien</li><li>Rechtsberatung</li></ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="kicker">Ablauf</div>
+  <h2>In etwa 10 Werktagen live.</h2>
+  <div class="grid">
+    <div class="card"><div class="num">Tag 1</div><h3>Gespräch</h3><p>Wir gehen 20–30 Ihrer typischen Anfragen durch, anonymisiert oder als Beispiele.</p></div>
+    <div class="card"><div class="num">Tag 2–4</div><h3>Einrichtung</h3><p>Kategorien, Texte und Signatur werden eingerichtet. Sie bekommen eine Vorschau mit Beispielen.</p></div>
+    <div class="card"><div class="num">Tag 5–10</div><h3>Testbetrieb</h3><p>Der Assistent läuft mit echten Anfragen, Sie geben Feedback und wir schleifen nach.</p></div>
+    <div class="card"><div class="num">Abnahme</div><h3>Übergabe</h3><p>Einweisung, Kurzanleitung, Schlussrechnung.</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="kicker">Ehrliche Antworten</div>
+  <h2>Häufige Fragen</h2>
+  <details><summary>Haben Sie schon Referenzkunden?</summary><p>Ich baue dieses Angebot gerade neu auf und habe deshalb noch keine Referenzen. Statt Logos zeige ich Ihnen die Live-Demo und richte im Testbetrieb alles an Ihren echten Anfragen aus. Bezahlt wird der zweite Teil erst bei Abnahme.</p></details>
+  <details><summary>Sendet das System selbstständig Mails?</summary><p>Nein. Jeder Text ist ein Entwurf. Sie oder Ihr Büro lesen ihn und klicken selbst auf „Senden“.</p></details>
+  <details><summary>Was passiert mit den Daten meiner Kunden?</summary><p>In der Grundversion arbeitet der Assistent mit festen Regeln und Textbausteinen, Anfragen gehen dabei an keinen KI-Dienst. Eine optionale KI-Formulierung schalten wir nur ein, wenn Sie das möchten und ein Auftragsverarbeitungsvertrag (AVV) besteht. Vor dem Start schließen wir ebenfalls einen AVV ab.</p></details>
+  <details><summary>Was, wenn eine Anfrage falsch einsortiert wird?</summary><p>Das kommt vor, besonders am Anfang. Sie sehen es im Entwurf und passen ihn an. Im Testbetrieb verbessern wir die Erkennung anhand solcher Fälle.</p></details>
+  <details><summary>Brauche ich neue Software?</summary><p>Nein. Sie arbeiten weiter in Ihrem E-Mail-Programm, also Outlook, Apple Mail, Thunderbird oder Webmail. Ihr Postfach muss IMAP unterstützen, das können fast alle.</p></details>
+  <details><summary>Gibt es Zinsen, Ratenaufschläge oder Mahngebühren?</summary><p>Nein. Es gibt einen Festpreis in zwei Teilzahlungen, ohne Zinsen und ohne Aufschläge. Wenn es einmal knapp wird, sprechen wir darüber.</p></details>
+  <details><summary>Für welche Betriebe passt das?</summary><p>Für Handwerksbetriebe mit regelmäßigen schriftlichen Anfragen, ab etwa 5–10 pro Woche. Mit angepassten Kategorien passt es auch für Praxen, Nachhilfeinstitute und lokale Dienstleister.</p></details>
+</section>
+
+<section id="kontakt">
+  <div class="kicker">Kontakt</div>
+  <h2>15 Minuten, und Sie wissen, ob es für Sie passt.</h2>
+  <p class="lead">Wir schauen uns gemeinsam ein paar Ihrer typischen Anfragen an. Unverbindlich und ohne Verkaufsdruck.</p>
+  <div class="cta"><a class="btn" id="mail" href="#">Kurzes Gespräch anfragen</a></div>
+  <p class="note">Dion Ahmad · Webdesign Salzgitter · <a href="mailto:kontakt@salzgitter-webdesign.de">kontakt@salzgitter-webdesign.de</a> · <a href="https://salzgitter-webdesign.de">salzgitter-webdesign.de</a></p>
+</section>
+</div>
+
+<footer><div class="wrap">
+  Webdesign Salzgitter · <a href="/impressum.html" id="impressum">Impressum</a> · <a href="/impressum.html#datenschutz" id="datenschutz">Datenschutz</a> ·
+  Alle Beispiele auf dieser Seite sind fiktiv.
+</div></footer>
+
+<script>
+// ===== Vor dem Veröffentlichen anpassen =====
+const CONTACT_EMAIL = "kontakt@salzgitter-webdesign.de";
+const IMPRESSUM_URL = "/impressum.html", DATENSCHUTZ_URL = "/impressum.html#datenschutz";
+// ============================================
+
+document.getElementById("mail").href = "mailto:" + CONTACT_EMAIL +
+  "?subject=" + encodeURIComponent("Anfrage-Assistent – kurzes Gespräch") +
+  "&body=" + encodeURIComponent("Guten Tag Herr Ahmad,\n\nich interessiere mich für den Anfrage-Assistenten.\nBetrieb:\nTelefon:\nPassende Zeiten:\n\nViele Grüße");
+document.getElementById("impressum").href = IMPRESSUM_URL;
+document.getElementById("datenschutz").href = DATENSCHUTZ_URL;
+
+const LABELS = {telefon:"Telefonnummer", adresse:"Adresse des Einsatzortes", wunschtermin:"Wunschtermine", fotos:"1–3 Fotos", beschreibung:"kurze Beschreibung der Arbeiten"};
+const CATS = {
+  stoerung:{label:"Störung / Notfall", prio:"hoch", kw:["störung","defekt","kaputt","rohrbruch","tropft","undicht","leck","fällt aus","geht nicht","fehlermeldung","keine heizung","kein warmwasser","verstopft"], req:["telefon","adresse"],
+    t:"vielen Dank für Ihre Nachricht – wir kümmern uns darum.\n\n{M}Bei akuter Gefahr (z. B. Gasgeruch) verlassen Sie bitte das Gebäude und rufen den Notruf bzw. den Störungsdienst Ihres Versorgers an.\n\nWir melden uns schnellstmöglich telefonisch bei Ihnen."},
+  angebot:{label:"Angebotsanfrage", prio:"normal", kw:["angebot","kostenvoranschlag","was kostet","preis","bad","sanierung","wärmepumpe","austausch","erneuern","modernisier","umbau"], req:["adresse","beschreibung","fotos","telefon"],
+    t:"vielen Dank für Ihre Anfrage.\n\n{M}Anschließend vereinbaren wir gern einen Besichtigungstermin und erstellen Ihnen ein transparentes, unverbindliches Angebot."},
+  wartung:{label:"Wartung / Termin", prio:"normal", kw:["wartung","termin","inspektion","jährlich","service","prüfung","entlüften","reinigung"], req:["adresse","wunschtermin","telefon"],
+    t:"vielen Dank – eine Wartung planen wir gern für Sie ein.\n\n{M}Wir bestätigen Ihnen den Termin anschließend verbindlich."},
+  sonstiges:{label:"Sonstiges", prio:"niedrig", kw:[], req:[], t:"vielen Dank für Ihre Nachricht. Wir haben sie erhalten und melden uns zeitnah bei Ihnen."}
+};
+const URGENT = ["rohrbruch","wasser läuft","notfall","keine heizung","heizung aus","kein warmwasser","gasgeruch","dringend"];
+const SAMPLES = [
+  "Hallo, im Bad oben tropft es durch die Decke, ich glaube ein Rohrbruch. Bitte dringend melden! Lindenweg 12, 38226 Salzgitter.",
+  "Guten Tag, was kostet ungefähr eine neue Wärmepumpe für unser Einfamilienhaus?",
+  "Moin, ich hätte gern einen Termin für die jährliche Wartung unserer Gastherme, am besten nächste Woche vormittags. Tel 0151 2345678",
+  "Haben Sie zwischen den Jahren geöffnet?"
+];
+const has = {
+  telefon:t=>/(?:\+49|\b0)[\d\s\/()\-]{6,}\d/.test(t),
+  adresse:t=>/\b\d{5}\b|(straße|strasse|str\.|weg|allee|platz|ring|gasse)\s*\d+/i.test(t),
+  wunschtermin:t=>/\b\d{1,2}\.\d{1,2}\.|montag|dienstag|mittwoch|donnerstag|freitag|samstag|morgen|nächste[nr]? woche|vormittag|nachmittag|kw\s?\d/i.test(t),
+  fotos:t=>/foto|bild|anbei|anhang/i.test(t),
+  beschreibung:t=>t.trim().length>=120
+};
+const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function run(){
+  const text = document.getElementById("in").value, low = text.toLowerCase();
+  if(!text.trim()){ document.getElementById("out").textContent = "Bitte zuerst eine Anfrage eingeben."; return; }
+  let best = "sonstiges", score = 0;
+  for (const [k,c] of Object.entries(CATS)) { const s = c.kw.reduce((a,w)=>a+low.split(w).length-1,0); if (s>score){best=k;score=s;} }
+  const c = CATS[best]; let prio = URGENT.some(w=>low.includes(w)) ? "hoch" : c.prio;
+  const miss = c.req.filter(f=>!has[f](text));
+  const M = miss.length ? "Damit wir Ihnen schnell und verbindlich weiterhelfen können, benötigen wir noch:\n" + miss.map(f=>"- "+LABELS[f]).join("\n") + "\n\n" : "";
+  document.getElementById("tags").innerHTML = `<span class="tag">${esc(c.label)}</span><span class="tag ${prio}">Priorität: ${prio}</span>`;
+  document.getElementById("miss").textContent = miss.length ? "Fehlt: " + miss.map(f=>LABELS[f]).join(", ") : "Alle nötigen Angaben vorhanden.";
+  document.getElementById("out").textContent = "Guten Tag,\n\n" + c.t.replace("{M}", M) + "\n\nMit freundlichen Grüßen\nIhr Team der Muster Haustechnik (Demo)";
+}
+document.getElementById("go").onclick = run;
+document.querySelectorAll(".samples button").forEach(b => b.onclick = () => { document.getElementById("in").value = SAMPLES[+b.dataset.s]; run(); });
+document.getElementById("in").value = SAMPLES[0]; run();
+</script>
+</body>
+</html>
