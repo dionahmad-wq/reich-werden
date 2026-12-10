@@ -599,28 +599,53 @@
   // ---------- Live-Demo (läuft nur im Browser) ----------
   const LABELS = { telefon: "eine Telefonnummer für Rückfragen", adresse: "die Adresse des Einsatzortes", wunschtermin: "Ihre Wunschtermine", fotos: "1–3 Fotos der Situation", beschreibung: "eine kurze Beschreibung der Arbeiten" };
   const CATS = {
-    stoerung: { label: "Störung / Notfall", prio: "hoch", kw: ["störung","defekt","kaputt","rohrbruch","tropft","undicht","leck","fällt aus","geht nicht","fehlermeldung","keine heizung","kein warmwasser","verstopft"], req: ["telefon","adresse"],
-      t: "vielen Dank für Ihre Nachricht – wir kümmern uns darum.\n\n{M}Bei akuter Gefahr (z. B. Gasgeruch) verlassen Sie bitte das Gebäude und rufen den Notruf bzw. den Störungsdienst Ihres Versorgers an.\n\nWir melden uns schnellstmöglich telefonisch bei Ihnen." },
-    angebot: { label: "Angebotsanfrage", prio: "normal", kw: ["angebot","kostenvoranschlag","was kostet","preis","bad","sanierung","wärmepumpe","austausch","erneuern","modernisier","umbau"], req: ["adresse","beschreibung","fotos","telefon"],
-      t: "vielen Dank für Ihre Anfrage.\n\n{M}Anschließend vereinbaren wir gern einen Besichtigungstermin und erstellen Ihnen ein transparentes, unverbindliches Angebot." },
-    wartung: { label: "Wartung / Termin", prio: "normal", kw: ["wartung","termin","inspektion","jährlich","service","prüfung","entlüften","reinigung"], req: ["adresse","wunschtermin","telefon"],
-      t: "vielen Dank – eine Wartung planen wir gern für Sie ein.\n\n{M}Wir bestätigen Ihnen den Termin anschließend verbindlich." },
-    sonstiges: { label: "Sonstiges", prio: "niedrig", kw: [], req: [], t: "vielen Dank für Ihre Nachricht. Wir haben sie erhalten und melden uns zeitnah bei Ihnen." }
+    stoerung: { label: "Störung / Notfall", prio: "hoch", kw: ["störung","defekt","kaputt","rohrbruch","tropft","undicht","leck","fällt aus","geht nicht","fehlermeldung","keine heizung","kein warmwasser","verstopft","kein strom","stromausfall","fi "], req: ["telefon","adresse"],
+      topics: [[["rohrbruch","tropft","undicht","leck","wasser läuft","wasserschaden"],"zum Wasserschaden"],[["keine heizung","heizung","therme"],"zum Ausfall Ihrer Heizung"],[["warmwasser"],"zum fehlenden Warmwasser"],[["kein strom","stromausfall","fi ","sicherung"],"zum Stromausfall"],[["verstopft","abfluss"],"zum verstopften Abfluss"]],
+      extras: [[["baby","kleinkind","kinder","ältere"],"Wir haben vermerkt, dass besonders schutzbedürftige Personen im Haushalt sind, und priorisieren Ihren Fall entsprechend."]],
+      t: "vielen Dank für Ihre Nachricht{B} – wir kümmern uns darum.\n\n{H}{F}{M}Bei akuter Gefahr (z. B. Gasgeruch) verlassen Sie bitte das Gebäude und rufen den Notruf bzw. den Störungsdienst Ihres Versorgers an.\n\nWir melden uns schnellstmöglich telefonisch bei Ihnen." },
+    angebot: { label: "Angebotsanfrage", prio: "normal", kw: ["angebot","kostenvoranschlag","was kostet","preis","bad","sanierung","wärmepumpe","austausch","erneuern","modernisier","umbau","wallbox","photovoltaik"], req: ["adresse","beschreibung","fotos","telefon"],
+      topics: [[["wärmepumpe"],"zur geplanten Wärmepumpe"],[["bad","dusche"],"zur geplanten Badsanierung"],[["wallbox"],"zur geplanten Wallbox"],[["photovoltaik","solar"],"zur geplanten Solaranlage"],[["heizung","therme"],"zur neuen Heizung"]],
+      extras: [[["was kostet","kosten","preis","wie teuer","ungefähr"],"Zu den Kosten können wir Ihnen erst nach einer kurzen Besichtigung eine verlässliche Auskunft geben, weil sie stark von den Gegebenheiten vor Ort abhängen. Genau dafür helfen uns die folgenden Angaben."],[["förder","zuschuss","bafa","kfw"],"Zu möglichen Förderungen beraten wir Sie gern im Rahmen des Angebots."]],
+      t: "vielen Dank für Ihre Anfrage{B}.\n\n{H}{F}{M}Anschließend vereinbaren wir gern einen Besichtigungstermin und erstellen Ihnen ein transparentes, unverbindliches Angebot." },
+    wartung: { label: "Wartung / Termin", prio: "normal", kw: ["wartung","termin","inspektion","jährlich","service","prüfung","entlüften","reinigung","e-check"], req: ["adresse","wunschtermin","telefon"],
+      topics: [[["gastherme","therme"],"zur Wartung Ihrer Gastherme"],[["wärmepumpe"],"zur Wartung Ihrer Wärmepumpe"],[["e-check","prüfung"],"zur Prüfung Ihrer Elektroanlage"],[["heizung"],"zur Wartung Ihrer Heizung"]],
+      extras: [[["was kostet","kosten","preis"],"Die Kosten nennen wir Ihnen gern zusammen mit der Terminbestätigung."]],
+      t: "vielen Dank für Ihre Nachricht{B} – die planen wir gern für Sie ein.\n\n{H}{F}{M}Wir bestätigen Ihnen den Termin anschließend verbindlich." },
+    sonstiges: { label: "Sonstiges", prio: "niedrig", kw: [], req: [],
+      topics: [[["geöffnet","öffnungszeit"],"zu unseren Öffnungszeiten"]],
+      extras: [[["geöffnet","öffnungszeit","erreichbar","zwischen den jahren","feiertag"],"Unsere regulären Öffnungszeiten sind Mo–Fr 7–16 Uhr. Abweichende Zeiten an Feiertagen teilen wir Ihnen gern persönlich mit."]],
+      t: "vielen Dank für Ihre Nachricht{B}. Wir haben sie erhalten und melden uns zeitnah bei Ihnen.\n\n{H}{F}" }
   };
-  const URGENT = ["rohrbruch","wasser läuft","notfall","keine heizung","heizung aus","kein warmwasser","gasgeruch","dringend"];
+  const URGENT = ["rohrbruch","wasser läuft","notfall","keine heizung","heizung aus","kein warmwasser","gasgeruch","dringend","kein strom"];
   const SAMPLES = [
     "Hallo, im Bad oben tropft es durch die Decke, ich glaube ein Rohrbruch. Bitte dringend melden! Lindenweg 12, 38226 Salzgitter.",
     "Guten Tag, was kostet ungefähr eine neue Wärmepumpe für unser Einfamilienhaus?",
     "Moin, ich hätte gern einen Termin für die jährliche Wartung unserer Gastherme, am besten nächste Woche vormittags. Tel 0151 2345678",
     "Haben Sie zwischen den Jahren geöffnet?"
   ];
-  const HAS = {
-    telefon: t => /(?:\+49|\b0)[\d\s\/()\-]{6,}\d/.test(t),
-    adresse: t => /\b\d{5}\b|(straße|strasse|str\.|weg|allee|platz|ring|gasse)\s*\d+/i.test(t),
-    wunschtermin: t => /\b\d{1,2}\.\d{1,2}\.|montag|dienstag|mittwoch|donnerstag|freitag|samstag|morgen|nächste[nr]? woche|vormittag|nachmittag|kw\s?\d/i.test(t),
-    fotos: t => /foto|bild|anbei|anhang/i.test(t),
-    beschreibung: t => t.trim().length >= 120
+  const RX = {
+    tel: /(?:\+49|\b0)[\d\s\/()\-]{6,}\d/,
+    plzort: /\b(\d{5})\s+([A-ZÄÖÜ][\wäöüß\-]+)/,
+    plz: /\b\d{5}\b/,
+    str: /[A-Za-zÄÖÜäöüß.\-]+(?:straße|strasse|str\.|weg|allee|platz|ring|gasse|damm)\s*\d+\s?[a-zA-Z]?\b/i,
+    termin: /\b\d{1,2}\.\d{1,2}\.(?:\d{2,4})?|\b(?:montag|dienstag|mittwoch|donnerstag|freitag|samstag|übermorgen|nächste[nr]? woche|kw\s?\d{1,2}|vormittags?|nachmittags?)\b|(?<!heute\s)\bmorgen\b/gi,
+    fehler: /\b(?:fehler(?:code|meldung)?\s*:?\s*)?([FE]\s?\d{1,3})\b/,
+    foto: /foto|bild|anbei|anhang/i
   };
+  const HAS = {
+    telefon: t => RX.tel.test(t), adresse: t => RX.plz.test(t) || RX.str.test(t),
+    wunschtermin: t => { RX.termin.lastIndex = 0; return RX.termin.test(t); }, fotos: t => RX.foto.test(t), beschreibung: t => t.trim().length >= 120
+  };
+  function facts(text) {
+    const out = [], s = text.match(RX.str), po = text.match(RX.plzort), p = text.match(RX.plz), tel = text.match(RX.tel), fe = text.match(RX.fehler);
+    const adr = [s && s[0].trim(), po ? po[1] + " " + po[2] : (p && p[0])].filter(Boolean).join(", ");
+    if (adr) out.push("- Adresse: " + adr);
+    if (tel) out.push("- Rückrufnummer: " + tel[0].trim());
+    const tm = [...new Set((text.match(RX.termin) || []).map(x => x.trim()))].slice(0, 3);
+    if (tm.length) out.push("- Ihr Terminwunsch: " + tm.join(", "));
+    if (fe) out.push("- Fehlercode: " + fe[1].replace(/\s/g, "").toUpperCase());
+    return out.length ? "Folgende Angaben haben wir bereits notiert:\n" + out.join("\n") + "\n\n" : "";
+  }
   function run() {
     const text = $("in").value, low = text.toLowerCase();
     if (!text.trim()) { $("tags").textContent = ""; $("miss").textContent = ""; $("out").textContent = "Bitte zuerst eine Anfrage eingeben."; return; }
@@ -629,10 +654,14 @@
     const c = CATS[best], prio = URGENT.some(w => low.includes(w)) ? "hoch" : c.prio;
     const miss = c.req.filter(f => !HAS[f](text));
     const M = miss.length ? "Damit wir Ihnen schnell und verbindlich weiterhelfen können, benötigen wir noch:\n" + miss.map(f => "- " + LABELS[f]).join("\n") + "\n\n" : "";
+    const topic = (c.topics.find(([m]) => m.some(w => low.includes(w))) || [])[1];
+    const H = c.extras.filter(([m]) => m.some(w => low.includes(w))).map(([, t]) => t + "\n\n").join("");
+    const F = best === "sonstiges" ? "" : facts(text);
     const tags = $("tags"); tags.textContent = "";
     [[c.label, ""], ["Priorität: " + prio, prio]].forEach(([txt, cls]) => { const s = document.createElement("span"); s.className = "tag " + cls; s.textContent = txt; tags.appendChild(s); });
     $("miss").textContent = miss.length ? "Fehlt: " + miss.map(f => LABELS[f]).join(", ") : "Alle nötigen Angaben vorhanden.";
-    $("out").textContent = "Guten Tag,\n\n" + c.t.replace("{M}", M) + "\n\nMit freundlichen Grüßen\nIhr Team der Muster Haustechnik (Beispiel)";
+    const body = c.t.replace("{B}", topic ? " " + topic : "").replace("{H}", H).replace("{F}", F).replace("{M}", M).replace(/\n{3,}/g, "\n\n").trim();
+    $("out").textContent = "Guten Tag,\n\n" + body + "\n\nMit freundlichen Grüßen\nIhr Team der Muster Haustechnik (Beispiel)";
   }
   $("go").addEventListener("click", run);
   document.querySelectorAll("#samples button").forEach(b => b.addEventListener("click", () => {
