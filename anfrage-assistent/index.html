@@ -67,6 +67,7 @@
   section.light .btn-outline:hover { background:var(--ink); color:var(--paper); }
   section.light .btn-wa { background:var(--ink); color:var(--lime); border-color:var(--ink); box-shadow:4px 4px 0 rgba(11,11,12,.25); }
   .btn-sm { padding:9px 14px; font-size:.85rem; flex:none; }
+  .btn[disabled] { opacity:.45; cursor:not-allowed; transform:none !important; box-shadow:none !important; }
   .btn svg { width:22px; height:22px; flex:none; }
   .btn-sm svg { width:18px; height:18px; }
   .back { display:inline-flex; gap:6px; color:var(--muted); text-decoration:none; font-weight:700; font-size:.85rem; text-transform:uppercase; letter-spacing:.06em; margin-bottom:18px; }
@@ -92,6 +93,7 @@
       <span>Webdesign Salzgitter</span>
     </a>
     <nav aria-label="Navigation Anfrage-Assistent">
+      <a href="#auswahl">Auswahl</a>
       <a href="#loesung">Lösung</a>
       <a href="#demo">Demo</a>
       <a href="#preis">Preis</a>
@@ -137,8 +139,8 @@
         <h1>Jede Anfrage sortiert. <span class="hl">Jede Antwort vorgeschrieben.</span></h1>
         <p class="lead">Der Anfrage-Assistent liest neue Kundenmails, stellt Notfälle nach oben, erkennt fehlende Angaben und legt einen fertigen Antwortentwurf in Ihr Postfach. Sie prüfen und klicken auf Senden.</p>
         <div class="actions">
-          <a class="btn btn-wa" href="#demo">Live-Demo ausprobieren</a>
-          <a class="btn btn-outline" href="#preis">Preis ansehen</a>
+          <a class="btn btn-wa" href="#auswahl">Assistent zusammenstellen</a>
+          <a class="btn btn-outline" href="#demo">Live-Demo ansehen</a>
         </div>
       </div>
       <div class="phone-wrap">
@@ -187,6 +189,50 @@
       <span aria-hidden="true">Sanitär</span><span aria-hidden="true">Heizung</span><span aria-hidden="true">Elektro</span><span aria-hidden="true">Dach</span><span aria-hidden="true">Maler</span><span aria-hidden="true">Tischler</span>
     </div>
   </div>
+
+<style>
+  .wiz { max-width:860px; }
+  .wiz-card { background:#fff; border:2px solid var(--ink); border-radius:var(--radius); box-shadow:6px 6px 0 var(--ink); padding:22px; color:var(--ink); }
+  .wiz-top { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:14px; font-size:.85rem; font-weight:800; text-transform:uppercase; letter-spacing:.06em; color:var(--paper-muted); }
+  .wiz-bar { height:8px; background:var(--paper); border:2px solid var(--ink); border-radius:99px; overflow:hidden; margin-bottom:20px; }
+  .wiz-bar span { display:block; height:100%; background:var(--lime); border-right:2px solid var(--ink); transition:width .25s ease; }
+  .wiz-q { font-size:1.3rem; font-weight:900; line-height:1.25; margin:0 0 6px; }
+  .wiz-hint { color:var(--paper-muted); font-size:.95rem; margin:0 0 16px; }
+  .wiz-opts { display:grid; gap:10px; }
+  .wiz-opt { display:flex; align-items:center; gap:12px; width:100%; min-height:52px; text-align:left; font:inherit; font-weight:700; font-size:1rem; color:var(--ink); background:var(--paper); border:2px solid var(--ink); border-radius:10px; padding:12px 14px; cursor:pointer; transition:transform .1s ease, background-color .1s ease; }
+  .wiz-opt:hover { background:#eef7c8; }
+  .wiz-opt[aria-pressed="true"], .wiz-opt[aria-checked="true"] { background:var(--lime); box-shadow:3px 3px 0 var(--ink); }
+  .wiz-opt .emo { font-size:1.3rem; line-height:1; flex:none; }
+  .wiz-opt .txt { display:grid; gap:2px; min-width:0; }
+  .wiz-opt small { font-weight:500; color:var(--paper-muted); font-size:.85rem; }
+  .wiz-opt .box { flex:none; width:24px; height:24px; border:2px solid var(--ink); border-radius:6px; display:grid; place-items:center; font-weight:900; background:#fff; margin-left:auto; }
+  .wiz-opt[aria-checked="true"] .box::after { content:"✓"; }
+  .wiz-actions { display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin-top:18px; }
+  .wiz-link { background:none; border:0; font:inherit; font-weight:800; color:var(--ink); cursor:pointer; padding:8px 0; min-height:44px; text-decoration:underline; text-transform:uppercase; font-size:.85rem; }
+  .wiz-note { font-size:.9rem; color:var(--paper-muted); margin:10px 0 0; }
+  .wiz-note.warn { color:#7f1d1d; font-weight:700; }
+  .wiz-result .pkg { display:inline-block; background:var(--ink); color:var(--lime); font-weight:900; text-transform:uppercase; padding:6px 14px; border-radius:8px; font-size:.82rem; letter-spacing:.06em; margin-bottom:10px; }
+  .wiz-result h4 { font-size:clamp(1.6rem,7vw,2.4rem); font-weight:900; text-transform:uppercase; line-height:1; margin:0 0 6px; letter-spacing:-.02em; hyphens:auto; -webkit-hyphens:auto; }
+  .wiz-result .price-line { font-size:1.1rem; font-weight:800; margin-bottom:14px; }
+  .wiz-list { list-style:none; padding:0; margin:0 0 16px; display:grid; gap:10px; }
+  .wiz-list li { border:2px solid var(--ink); border-radius:10px; padding:12px 14px; background:var(--paper); }
+  .wiz-list b { display:block; }
+  .wiz-list span { color:var(--paper-muted); font-size:.95rem; }
+  .wiz-extra { background:rgba(212,255,58,.28); border:2px dashed var(--ink); border-radius:10px; padding:12px 14px; margin-bottom:16px; font-size:.97rem; }
+  @media (min-width:640px) { .wiz-opts.two { grid-template-columns:1fr 1fr; } .wiz-card { padding:30px; } }
+</style>
+  <section class="light" id="auswahl">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Ihr Assistent</span>
+        <h2>In 30 Sekunden zusammenstellen.</h2>
+        <p class="lead">Wählen Sie Ihren Betrieb und die Anfragen, die der Assistent übernehmen soll. Sie sehen sofort, was er für Sie tut. Ihre Auswahl bleibt in Ihrem Browser, nichts wird gesendet.</p>
+      </div>
+      <div class="wiz">
+        <div class="wiz-card" id="wiz" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
 
 <style>
   .grid { display:grid; gap:16px; }
@@ -450,6 +496,7 @@
         <div class="field"><label for="f-tel">Telefon <span class="opt">(optional, für den Rückruf)</span></label><input id="f-tel" name="telefon" type="tel" autocomplete="tel" inputmode="tel" maxlength="40"></div>
         <div class="field"><label for="f-msg">Nachricht <span class="opt">(optional)</span></label><textarea id="f-msg" name="nachricht" maxlength="2000" placeholder="z. B. Wie viele Anfragen kommen pro Woche? Wann passt ein Rückruf?"></textarea></div>
         <div class="hp" aria-hidden="true"><label for="f-hp">Bitte leer lassen</label><input id="f-hp" name="_honey" type="text" tabindex="-1" autocomplete="off"></div>
+        <input type="hidden" name="auswahl" id="f-auswahl" value="">
         <input type="hidden" name="_subject" value="Neue Anfrage: Anfrage-Assistent">
         <input type="hidden" name="_template" value="table">
         <p class="form-note">Ihre Angaben nutze ich nur, um Ihre Anfrage zu beantworten. Mehr dazu in der <a href="/impressum.html#datenschutz">Datenschutzerklärung</a>.</p>
@@ -525,6 +572,7 @@
       <div>
         <h4>Anfrage-Assistent</h4>
         <ul>
+          <li><a href="#auswahl">Assistent zusammenstellen</a></li>
           <li><a href="#loesung">Lösung</a></li>
           <li><a href="#demo">Live-Demo</a></li>
           <li><a href="#preis">Preis</a></li>
@@ -639,6 +687,159 @@
       showStatus(false, "Keine Verbindung. Bitte versuchen Sie es gleich noch einmal." + mailHint());
     } finally { btn.disabled = false; btn.textContent = "Anfrage senden"; }
   });
+
+
+  // ---------- Auswahl: Betrieb → Dienstleistungen → Ergebnis ----------
+  (function () {
+    const card = $("wiz");
+    if (!card) return;
+    const S = (id, label, does) => ({ id, label, does });
+    const COMMON = {
+      rechnung: S("rechnung", "Rechnungs- & Zahlungsfragen", "Bestätigt den Eingang und gibt die Frage sortiert an Ihr Büro weiter."),
+      bewerbung: S("bewerbung", "Bewerbungen", "Antwortet freundlich mit einer Eingangsbestätigung und sammelt Bewerbungen an einer Stelle."),
+      allgemein: S("allgemein", "Allgemeine Fragen", "Beantwortet Standardfragen wie Öffnungszeiten oder Einsatzgebiet mit Ihren Textbausteinen.")
+    };
+    const B = {
+      shk: { emo: "🔧", label: "Sanitär & Heizung", services: [
+        S("notfall", "Notfälle & Störungen", "Rohrbruch oder Heizungsausfall landen ganz oben, der Entwurf fragt nach Adresse und Telefonnummer."),
+        S("angebot", "Angebotsanfragen", "Bad, Heizung, Wärmepumpe: Der Entwurf fragt nach Fotos, Maßen und Adresse, bevor Sie ein Angebot schreiben."),
+        S("wartung", "Wartung & Termine", "Fragt nach Wunschterminen und Gerätetyp, damit Sie direkt einplanen können."),
+        COMMON.rechnung, COMMON.bewerbung, COMMON.allgemein], pre: ["notfall", "angebot", "wartung"] },
+      elektro: { emo: "⚡", label: "Elektro", services: [
+        S("notfall", "Störungen & Ausfälle", "Stromausfall oder FI-Probleme stehen oben, der Entwurf fragt nach Adresse und Telefonnummer."),
+        S("angebot", "Angebotsanfragen", "PV, Wallbox, Sanierung: Der Entwurf fragt nach Fotos vom Zählerschrank, Baujahr und Adresse."),
+        S("wartung", "Prüfungen & Termine", "E-Check oder Wartung: fragt nach Wunschterminen und Anzahl der Anlagen."),
+        COMMON.rechnung, COMMON.bewerbung, COMMON.allgemein], pre: ["notfall", "angebot", "wartung"] },
+      dach: { emo: "🏠", label: "Dachdecker", services: [
+        S("notfall", "Sturmschäden & Undichtigkeiten", "Dringende Schäden stehen oben, der Entwurf fragt nach Fotos, Adresse und Telefonnummer."),
+        S("angebot", "Angebotsanfragen", "Neueindeckung, Dachfenster, Dachrinne: fragt nach Fotos, Dachfläche und Adresse."),
+        S("wartung", "Besichtigungen & Termine", "Fragt nach Zeitfenstern für einen Besichtigungstermin."),
+        COMMON.rechnung, COMMON.bewerbung, COMMON.allgemein], pre: ["notfall", "angebot", "wartung"] },
+      maler: { emo: "🎨", label: "Maler & Lackierer", services: [
+        S("angebot", "Angebotsanfragen", "Wohnung, Fassade, Boden: fragt nach Fotos, Quadratmetern und Wunschzeitraum."),
+        S("wartung", "Besichtigungen & Termine", "Fragt nach Zeitfenstern für einen Vor-Ort-Termin."),
+        S("schaden", "Wasser- & Schimmelschäden", "Wird als dringend markiert, der Entwurf fragt nach Fotos und Ursache."),
+        COMMON.rechnung, COMMON.bewerbung, COMMON.allgemein], pre: ["angebot", "wartung"] },
+      tischler: { emo: "🪚", label: "Tischler / Schreiner", services: [
+        S("angebot", "Angebotsanfragen", "Möbel, Fenster, Türen: fragt nach Maßen, Fotos und Wunschmaterial."),
+        S("reparatur", "Reparaturen", "Fragt nach Fotos des Schadens und der Adresse."),
+        S("wartung", "Aufmaß & Termine", "Fragt nach Zeitfenstern für das Aufmaß vor Ort."),
+        COMMON.rechnung, COMMON.bewerbung, COMMON.allgemein], pre: ["angebot", "reparatur"] },
+      galabau: { emo: "🌳", label: "Garten- & Landschaftsbau", services: [
+        S("angebot", "Angebotsanfragen", "Pflaster, Gartengestaltung, Zäune: fragt nach Fotos, Fläche und Adresse."),
+        S("pflege", "Pflegeaufträge", "Rasen, Hecke, Baumschnitt: fragt nach Umfang und gewünschtem Rhythmus."),
+        S("notfall", "Dringende Einsätze", "Sturmschäden und umgestürzte Bäume stehen oben, mit Rückfrage nach Telefonnummer."),
+        COMMON.rechnung, COMMON.bewerbung, COMMON.allgemein], pre: ["angebot", "pflege"] },
+      praxis: { emo: "🩺", label: "Praxis (Physio, Zahnarzt …)", services: [
+        S("termin", "Neue Terminanfragen", "Fragt nach Zeitfenstern und ob eine Verordnung vorliegt, ohne medizinische Details abzufragen."),
+        S("absage", "Absagen & Verschiebungen", "Bestätigt den Eingang und bittet um Alternativtermine."),
+        S("verordnung", "Fragen zu Verordnungen", "Sortiert die Anfrage für Ihr Team und antwortet mit einer neutralen Eingangsbestätigung."),
+        COMMON.rechnung, COMMON.bewerbung, COMMON.allgemein], pre: ["termin", "absage"],
+        extra: "Bei Praxen enthalten Mails oft Gesundheitsdaten. Hier prüfen wir den Datenschutz besonders sorgfältig, und der Assistent arbeitet ohne KI-Dienst." },
+      nachhilfe: { emo: "📚", label: "Nachhilfe & Bildung", services: [
+        S("anmeldung", "Neue Anmeldungen", "Fragt nach Fach, Klassenstufe und Wunschzeiten für eine Probestunde."),
+        S("absage", "Absagen & Terminänderungen", "Bestätigt den Eingang und bittet um einen Ersatztermin."),
+        S("preis", "Fragen zu Preisen", "Antwortet mit Ihrer aktuellen Preisliste aus den Textbausteinen."),
+        COMMON.rechnung, COMMON.bewerbung, COMMON.allgemein], pre: ["anmeldung", "absage", "preis"] },
+      andere: { emo: "🏢", label: "Anderer Betrieb", services: [
+        S("anfrage", "Neue Kundenanfragen", "Sortiert neue Anfragen und fragt nach fehlenden Angaben."),
+        S("angebot", "Angebots- & Preisanfragen", "Fragt nach den Details, die Sie für ein Angebot brauchen."),
+        S("wartung", "Termine", "Fragt nach Wunschterminen und bestätigt den Eingang."),
+        COMMON.rechnung, COMMON.bewerbung, COMMON.allgemein], pre: ["anfrage", "angebot"] }
+    };
+    const MAX = 6;
+    let step = 0, branch = null, chosen = new Set();
+    const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+    function frame(label, pct, backFn) {
+      card.textContent = "";
+      const top = el("div", "wiz-top"); top.appendChild(el("span", "", label));
+      if (backFn) { const bk = el("button", "wiz-link", "← Zurück"); bk.type = "button"; bk.addEventListener("click", backFn); top.appendChild(bk); } else top.appendChild(el("span"));
+      const bar = el("div", "wiz-bar"); const fill = el("span"); fill.style.width = pct + "%"; bar.appendChild(fill);
+      card.append(top, bar);
+    }
+    function keepInView() { const r = card.getBoundingClientRect(); if (r.top < 70 || r.top > innerHeight * .6) card.scrollIntoView({ behavior: "smooth", block: "start" }); }
+    function go(n) { step = n; render(); keepInView(); }
+
+    function stepBranch() {
+      frame("Schritt 1 von 2", 0, null);
+      card.appendChild(el("p", "wiz-q", "Welcher Betrieb sind Sie?"));
+      card.appendChild(el("p", "wiz-hint", "Wählen Sie aus und tippen Sie auf „Weiter“."));
+      const opts = el("div", "wiz-opts two");
+      for (const k in B) {
+        const b = el("button", "wiz-opt"); b.type = "button"; b.setAttribute("aria-pressed", String(branch === k));
+        b.append(el("span", "emo", B[k].emo), el("span", "txt", B[k].label));
+        b.querySelector(".emo").setAttribute("aria-hidden", "true");
+        b.addEventListener("click", () => {
+          if (branch !== k) { branch = k; chosen = new Set(B[k].pre); }
+          opts.querySelectorAll(".wiz-opt").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+          next.disabled = false;
+        });
+        opts.appendChild(b);
+      }
+      card.appendChild(opts);
+      const act = el("div", "wiz-actions");
+      const next = el("button", "btn btn-wa", "Weiter →"); next.type = "button"; next.id = "wiz-next1"; next.disabled = !branch;
+      next.addEventListener("click", () => branch && go(1));
+      act.appendChild(next); card.appendChild(act);
+    }
+
+    function stepServices() {
+      const D = B[branch];
+      frame("Schritt 2 von 2", 50, () => go(0));
+      card.appendChild(el("p", "wiz-q", "Welche Anfragen soll der Assistent übernehmen?"));
+      card.appendChild(el("p", "wiz-hint", "Mehrfachauswahl möglich. Typische Punkte für " + D.label + " sind schon markiert."));
+      const opts = el("div", "wiz-opts");
+      const note = el("p", "wiz-note");
+      const next = el("button", "btn btn-wa", "Weiter →"); next.type = "button"; next.id = "wiz-next2";
+      const update = () => {
+        next.disabled = chosen.size === 0;
+        note.className = "wiz-note" + (chosen.size > MAX ? " warn" : "");
+        note.textContent = chosen.size === 0 ? "Bitte mindestens einen Punkt auswählen." : chosen.size + " ausgewählt" + (chosen.size > MAX ? ". Im Paket sind bis zu " + MAX + " enthalten, mehr klären wir im Gespräch." : ", im Paket sind bis zu " + MAX + " enthalten.");
+      };
+      D.services.forEach(s => {
+        const b = el("button", "wiz-opt"); b.type = "button"; b.setAttribute("role", "checkbox"); b.setAttribute("aria-checked", String(chosen.has(s.id)));
+        const txt = el("span", "txt"); txt.append(el("span", "", s.label), el("small", "", s.does));
+        b.append(txt, el("span", "box")); b.querySelector(".box").setAttribute("aria-hidden", "true");
+        b.addEventListener("click", () => { chosen.has(s.id) ? chosen.delete(s.id) : chosen.add(s.id); b.setAttribute("aria-checked", String(chosen.has(s.id))); update(); });
+        opts.appendChild(b);
+      });
+      card.append(opts, note);
+      const act = el("div", "wiz-actions");
+      next.addEventListener("click", () => chosen.size && go(2));
+      act.appendChild(next); card.appendChild(act); update();
+    }
+
+    function stepResult() {
+      const D = B[branch], list = D.services.filter(s => chosen.has(s.id));
+      frame("Ihr Ergebnis", 100, () => go(1));
+      const r = el("div", "wiz-result");
+      const pkg = el("span", "pkg", D.emo + " " + D.label); r.appendChild(pkg);
+      r.appendChild(el("h4", "", "Ihr Anfrage-Assistent"));
+      r.appendChild(el("div", "price-line", "2.000 € netto einmalig · " + Math.min(list.length, MAX) + " von bis zu " + MAX + " Kategorien"));
+      const ul = el("ul", "wiz-list");
+      list.forEach(s => { const li = el("li"); li.append(el("b", "", s.label), el("span", "", s.does)); ul.appendChild(li); });
+      r.appendChild(ul);
+      const ex = el("div", "wiz-extra");
+      ex.textContent = (D.extra ? D.extra + " " : "") + "Jeder Entwurf landet in Ihrem Ordner „Entwürfe“. Gesendet wird erst, wenn Sie ihn prüfen und auf Senden klicken." + (list.length > MAX ? " Sie haben mehr als " + MAX + " Punkte gewählt: Was darüber hinausgeht, besprechen wir im Gespräch." : "");
+      r.appendChild(ex);
+      const act = el("div", "wiz-actions");
+      const cta = el("a", "btn btn-wa", "Gespräch anfragen"); cta.href = "#kontakt"; cta.id = "wiz-cta";
+      cta.addEventListener("click", () => {
+        const msg = $("f-msg"), sel = $("f-auswahl");
+        const summary = "Betrieb: " + D.label + " | Anfragen: " + list.map(s => s.label).join(", ");
+        if (sel) sel.value = summary;
+        if (msg && !msg.value.trim()) msg.value = "Hallo Herr Ahmad,\nich interessiere mich für den Anfrage-Assistenten.\n" + summary + "\n\nGut erreichbar bin ich: ";
+        setTimeout(() => $("f-name").focus({ preventScroll: true }), 450);
+      });
+      const demo = el("a", "btn btn-outline", "Live-Demo ansehen"); demo.href = "#demo";
+      const again = el("button", "wiz-link", "Nochmal"); again.type = "button";
+      again.addEventListener("click", () => { branch = null; chosen = new Set(); go(0); });
+      act.append(cta, demo, again); r.appendChild(act);
+      card.appendChild(r);
+    }
+    function render() { [stepBranch, stepServices, stepResult][step](); }
+    render();
+  })();
 
   // ---------- Kleinigkeiten ----------
   $("year").textContent = new Date().getFullYear();

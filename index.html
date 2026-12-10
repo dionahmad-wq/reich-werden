@@ -127,6 +127,25 @@
   .top nav { display: none; gap: 2px; }
   .top nav a { color: var(--muted); text-decoration: none; padding: 6px 12px; border-radius: 8px; font-size: .92rem; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
   .top nav a:hover { color: var(--lime); }
+  .top nav a.nav-assist { color: var(--lime); border: 2px solid var(--lime); padding: 4px 10px; margin-left: 6px; }
+  .top nav a.nav-assist:hover { background: var(--lime); color: var(--ink); }
+  @media (max-width: 899px) {
+    .top nav { display: flex; flex: none; }
+    .top nav a:not(.nav-assist) { display: none; }
+    .top nav a.nav-assist { margin-left: 0; font-size: .74rem; padding: 5px 8px; letter-spacing: .03em; }
+  }
+  @media (max-width: 1439px) {
+    .logo { overflow: visible; flex: none; }
+    .logo span { white-space: normal; line-height: 1.05; font-size: .74rem; width: 7.6em; flex: none; }
+  }
+  @media (max-width: 359px) { .logo span { display: none; } }
+  @media (min-width: 460px) and (max-width: 599px) {
+    header.top .btn-small { padding: 10px; }
+    header.top .btn-small .btn-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  }
+  @media (min-width: 900px) and (max-width: 1099px) {
+    .top nav a[href="#finder"] { display: none; }
+  }
   .btn-small { flex: none; }
   .lang-switch { display: flex; flex: none; border: 2px solid var(--line); border-radius: 8px; overflow: hidden; margin-left: auto; }
   .lang-switch button { font: inherit; font-size: .72rem; font-weight: 800; letter-spacing: .06em; background: transparent; color: var(--muted); border: 0; padding: 7px 9px; cursor: pointer; line-height: 1; }
@@ -462,6 +481,7 @@
       <a href="#ablauf">Ablauf</a>
       <a href="#projekte">Beispiele</a>
       <a href="#faq">FAQ</a>
+      <a class="nav-assist" href="/anfrage-assistent/">Assistent</a>
     </nav>
     <div class="lang-switch" role="group" aria-label="Sprache / Language" translate="no">
       <button type="button" data-lang="de" aria-pressed="true" title="Deutsch">DE</button>
@@ -1303,6 +1323,7 @@ const I18N_EN = {
 "Neu: Der Anfrage-Assistent sortiert deine Kundenmails und schreibt Antwortentwürfe. Du prüfst nur noch und klickst auf Senden.": "New: The inquiry assistant sorts your customer emails and drafts the replies. You just check them and hit send.",
 "Mehr dazu →": "Learn more →",
 "Anfrage-Assistent": "Inquiry assistant",
+"Assistent": "Assistant",
 "Leistungen": "Services",
 "Preise": "Prices",
 "Ablauf": "Process",
