@@ -1,222 +1,656 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Anfrage-Assistent für Handwerksbetriebe – weniger Tipparbeit, schnellere Antworten</title>
-<meta name="description" content="Jede Kundenanfrage sortiert, fehlende Angaben erkannt, Antwortentwurf fertig. Sie prüfen und senden. Festpreis, Einrichtung in etwa 10 Werktagen.">
-<link rel="canonical" href="https://salzgitter-webdesign.de/anfrage-assistent/">
-<meta property="og:title" content="Anfrage-Assistent für Handwerksbetriebe">
-<meta property="og:description" content="Kundenanfragen sortiert, fehlende Angaben erkannt, Antwortentwurf fertig. Sie prüfen und senden.">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anfrage-Assistent für Handwerksbetriebe | Webdesign Salzgitter</title>
+<meta name="description" content="Kundenanfragen per Mail automatisch sortiert, fehlende Angaben erkannt, Antwortentwurf fertig. Sie prüfen und senden. Festpreis 2.000 €, live in ca. 10 Werktagen.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Anfrage-Assistent für Handwerksbetriebe | Webdesign Salzgitter">
+<meta property="og:description" content="Jede Anfrage sortiert. Jede Antwort vorgeschrieben. Sie prüfen nur noch und klicken auf Senden.">
 <meta property="og:url" content="https://salzgitter-webdesign.de/anfrage-assistent/">
+<meta property="og:site_name" content="Webdesign Salzgitter">
 <meta property="og:image" content="https://salzgitter-webdesign.de/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://salzgitter-webdesign.de/anfrage-assistent/">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23d4ff3a'/><path d='M22 38h56v36a6 6 0 0 1-6 6H28a6 6 0 0 1-6-6z' fill='%230b0b0c'/><path d='M18 38l8-16h48l8 16z' fill='%230b0b0c'/></svg>">
 <style>
-:root{--ink:#14202e;--muted:#5d6b7b;--bg:#f6f4ef;--card:#fff;--accent:#1f4e79;--accent2:#c8731d;--line:#e4e0d6;--r:16px}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;font:17px/1.6 -apple-system,"Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--bg)}
-.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
-nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
-.logo{font-weight:700;letter-spacing:-.01em}.logo span{color:var(--accent2)}
-.btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;border:0;border-radius:12px;padding:13px 22px;font:600 16px inherit;cursor:pointer}
-.btn.ghost{background:transparent;color:var(--accent);border:2px solid var(--accent)}
-header.hero{padding:44px 0 56px}
-h1{font-size:clamp(32px,5vw,52px);line-height:1.08;letter-spacing:-.025em;margin:0 0 18px;max-width:14ch}
-.lead{font-size:20px;color:var(--muted);max-width:56ch}
-.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
-section{padding:56px 0;border-top:1px solid var(--line)}
-h2{font-size:clamp(26px,3.4vw,36px);letter-spacing:-.02em;margin:0 0 10px}
-.kicker{text-transform:uppercase;font-size:13px;letter-spacing:.12em;color:var(--accent2);font-weight:700}
-.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-top:24px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px}
-.card h3{margin:0 0 6px;font-size:19px}.card p{margin:0;color:var(--muted)}
-.num{font:700 15px ui-monospace,monospace;color:var(--accent2)}
-.demo{display:grid;gap:18px;grid-template-columns:1fr 1fr;margin-top:24px}
-@media(max-width:760px){.demo{grid-template-columns:1fr}}
-textarea{width:100%;min-height:210px;border:1px solid var(--line);border-radius:12px;padding:14px;font:16px/1.5 inherit;resize:vertical}
-pre{white-space:pre-wrap;background:#f9f8f5;border:1px solid var(--line);border-radius:12px;padding:14px;font:15px/1.5 inherit;margin:10px 0 0;min-height:150px}
-.tag{display:inline-block;border-radius:99px;padding:3px 12px;font-size:14px;font-weight:600;background:#eaf0f6;color:var(--accent);margin-right:6px}
-.tag.hoch{background:#fde8e6;color:#b3261e}.tag.niedrig{background:#e7f4ea;color:#1e7a36}
-.samples{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.samples button{background:#fff;border:1px solid var(--line);border-radius:99px;padding:6px 12px;font:14px inherit;cursor:pointer}
-.price{display:grid;grid-template-columns:1.3fr 1fr;gap:18px;margin-top:24px}@media(max-width:760px){.price{grid-template-columns:1fr}}
-.big{font-size:44px;font-weight:800;letter-spacing:-.03em}
-ul.check{padding:0;list-style:none;margin:14px 0}ul.check li{padding-left:28px;position:relative;margin:6px 0}
-ul.check li:before{content:"✓";position:absolute;left:0;color:#1e7a36;font-weight:700}
-ul.no li:before{content:"–";color:var(--muted)}
-details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:10px 0}
-summary{font-weight:600;cursor:pointer}details p{color:var(--muted);margin:10px 0 0}
-.note{font-size:14px;color:var(--muted)}
-footer{padding:30px 0 50px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
-footer a{color:var(--muted)}
+  /* Gleiches Design-System wie die Startseite (Farben, Schrift, Buttons, Karten) */
+  :root { --bg:#0b0b0c; --surface:#151517; --surface-2:#1d1d20; --text:#f5f5f2; --muted:#a9a9a3; --line:#2c2c31; --lime:#d4ff3a; --lime-dim:rgba(212,255,58,.14); --ink:#0b0b0c; --paper:#f3f3ec; --paper-line:#d9d9cf; --paper-muted:#55554f; --radius:14px; --red:#ff5a4e; }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; font-size:1.0625rem; line-height:1.6; overflow-wrap:break-word; }
+  img, svg { max-width:100%; }
+  a { color:var(--lime); }
+  a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline:3px solid var(--lime); outline-offset:3px; }
+  .wrap { width:100%; max-width:1120px; margin:0 auto; padding:0 20px; }
+  section { padding:64px 0; scroll-margin-top:72px; }
+  section.alt { background:var(--surface); }
+  h1, h2, h3 { line-height:1.05; margin:0 0 .5em; letter-spacing:-.02em; font-weight:900; }
+  h1, h2 { text-transform:uppercase; }
+  h1 { font-size:clamp(1.8rem, 8.6vw, 4rem); line-height:.98; }
+  h2 { hyphens:auto; -webkit-hyphens:auto; }
+  h2 { font-size:clamp(1.9rem, 7.5vw, 3.2rem); }
+  h3 { font-size:1.2rem; line-height:1.25; letter-spacing:-.01em; }
+  p { margin:0 0 1em; }
+  .hl { color:var(--lime); }
+  .lead { font-size:1.15rem; color:var(--muted); max-width:38rem; }
+  .eyebrow { display:inline-block; font-size:.8rem; font-weight:800; text-transform:uppercase; letter-spacing:.14em; color:var(--lime); margin-bottom:.8em; }
+  .eyebrow::before { content:"// "; opacity:.6; }
+  .section-head { max-width:44rem; margin-bottom:36px; }
+  section.light { background:var(--paper); color:var(--ink); }
+  section.light .lead, section.light .card p, section.light .muted { color:var(--paper-muted); }
+  section.light .eyebrow { color:var(--ink); }
+  section.light .card { background:#fff; border-color:var(--ink); }
+  section.light a { color:var(--ink); }
+
+  /* Header */
+  header.top { position:sticky; top:0; z-index:10; background:rgba(11,11,12,.88); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border-bottom:1px solid var(--line); }
+  header.top .wrap { display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:62px; }
+  .logo { display:flex; align-items:center; gap:10px; font-weight:900; text-transform:uppercase; letter-spacing:.02em; color:var(--text); text-decoration:none; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0; }
+  .logo svg { flex:none; }
+  .top nav { display:none; gap:2px; }
+  .top nav a { color:var(--muted); text-decoration:none; padding:6px 12px; border-radius:8px; font-size:.92rem; font-weight:600; text-transform:uppercase; letter-spacing:.04em; }
+  .top nav a:hover { color:var(--lime); }
+
+  /* Buttons */
+  .btn { display:inline-flex; align-items:center; justify-content:center; gap:10px; padding:16px 24px; border-radius:10px; font-weight:800; font-size:1.02rem; text-transform:uppercase; letter-spacing:.03em; text-decoration:none; border:2px solid transparent; cursor:pointer; text-align:center; font-family:inherit; transition:transform .12s ease, box-shadow .12s ease, background-color .12s ease; }
+  .btn-wa { background:var(--lime); color:var(--ink); border-color:var(--lime); box-shadow:4px 4px 0 rgba(212,255,58,.35); }
+  .btn-wa:hover { transform:translate(-2px,-2px); box-shadow:6px 6px 0 rgba(212,255,58,.35); }
+  .btn-wa:active { transform:translate(2px,2px); box-shadow:1px 1px 0 rgba(212,255,58,.35); }
+  .btn-outline { background:transparent; color:var(--text); border-color:var(--text); }
+  .btn-outline:hover { background:var(--text); color:var(--ink); }
+  section.light .btn-outline { color:var(--ink); border-color:var(--ink); box-shadow:4px 4px 0 var(--ink); }
+  section.light .btn-outline:hover { background:var(--ink); color:var(--paper); }
+  section.light .btn-wa { background:var(--ink); color:var(--lime); border-color:var(--ink); box-shadow:4px 4px 0 rgba(11,11,12,.25); }
+  .btn-sm { padding:9px 14px; font-size:.85rem; flex:none; }
+  .btn svg { width:22px; height:22px; flex:none; }
+  .btn-sm svg { width:18px; height:18px; }
+  .back { display:inline-flex; gap:6px; color:var(--muted); text-decoration:none; font-weight:700; font-size:.85rem; text-transform:uppercase; letter-spacing:.06em; margin-bottom:18px; }
+  .back:hover { color:var(--lime); }
 </style>
 </head>
 <body>
-<div class="wrap">
-<nav><a class="logo" href="/" style="color:inherit;text-decoration:none">Anfrage<span>·</span>Assistent</a><a class="btn ghost" href="#kontakt">Kontakt</a></nav>
 
-<header class="hero">
-  <div class="kicker">Für Handwerksbetriebe im DACH-Raum</div>
-  <h1>Jede Anfrage sortiert. Jede Antwort vorgeschrieben.</h1>
-  <p class="lead">Der Anfrage-Assistent liest neue Kundenmails, erkennt Notfälle, sieht, was noch fehlt (Adresse, Fotos, Telefonnummer), und legt einen fertigen Antwortentwurf in Ihr Postfach. Sie prüfen den Entwurf und senden ihn selbst ab.</p>
-  <div class="cta"><a class="btn" href="#demo">Live-Demo ausprobieren</a><a class="btn ghost" href="#paket">Preis &amp; Umfang</a></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></g></symbol>
+  <symbol id="i-sort" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M4 12h10M4 18h6"/></g></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></g></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></g></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></g></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17v.5"/></g></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></g></symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Zur Startseite von Webdesign Salzgitter">
+      <svg width="34" height="34" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#d4ff3a"/><path d="M22 38h56v36a6 6 0 0 1-6 6H28a6 6 0 0 1-6-6z" fill="#0b0b0c"/><path d="M18 38l8-16h48l8 16z" fill="#0b0b0c"/><rect x="42" y="56" width="16" height="24" rx="2" fill="#d4ff3a"/></svg>
+      <span>Webdesign Salzgitter</span>
+    </a>
+    <nav aria-label="Navigation Anfrage-Assistent">
+      <a href="#loesung">Lösung</a>
+      <a href="#demo">Demo</a>
+      <a href="#preis">Preis</a>
+      <a href="#ablauf">Ablauf</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-wa btn-sm" href="#kontakt"><svg aria-hidden="true"><use href="#i-mail"/></svg><span class="btn-label">Gespräch anfragen</span></a>
+  </div>
 </header>
 
-<section>
-  <div class="kicker">Das Problem</div>
-  <h2>Anfragen beantworten frisst den Feierabend.</h2>
-  <div class="grid">
-    <div class="card"><h3>Nachfragen kosten Zeit</h3><p>Bei vielen Anfragen fehlt etwas: die Adresse, Fotos, eine Telefonnummer. Jede Rückfrage ist eine weitere Mail, die jemand schreiben muss.</p></div>
-    <div class="card"><h3>Dringendes geht unter</h3><p>Ein Rohrbruch landet zwischen Rechnungsfragen und Bewerbungen und wird vielleicht erst abends gesehen.</p></div>
-    <div class="card"><h3>Immer die gleichen Texte</h3><p>Bestätigungen, Terminanfragen, „Wir melden uns“: Diese Texte werden jede Woche neu getippt.</p></div>
-  </div>
-</section>
-
-<section>
-  <div class="kicker">Die Lösung</div>
-  <h2>Sortieren, Lücken finden, Entwurf schreiben.</h2>
-  <div class="grid">
-    <div class="card"><div class="num">01</div><h3>Einordnen</h3><p>Störung, Angebot, Wartung, Rechnung, Bewerbung: jede Mail bekommt eine Kategorie und eine Priorität. Notfälle stehen oben.</p></div>
-    <div class="card"><div class="num">02</div><h3>Fehlendes erkennen</h3><p>Der Assistent prüft, was für die Kategorie gebraucht wird, und fragt im Entwurf direkt danach.</p></div>
-    <div class="card"><div class="num">03</div><h3>Entwurf ins Postfach</h3><p>Die Antwort liegt im Ordner „Entwürfe“ Ihres E-Mail-Programms, in Ihrem Ton und mit Ihrer Signatur. Automatisch gesendet wird nichts.</p></div>
-  </div>
-</section>
-
-<section id="demo">
-  <div class="kicker">Live-Demo · fiktive Beispieldaten</div>
-  <h2>Probieren Sie es mit einer eigenen Anfrage aus.</h2>
-  <p class="note">Diese Demo läuft komplett in Ihrem Browser. Es werden keine Daten gesendet oder gespeichert.</p>
-  <div class="demo">
-    <div class="card">
-      <div class="samples">
-        <button data-s="0">Notfall</button><button data-s="1">Angebot</button><button data-s="2">Wartung</button><button data-s="3">Unklar</button>
+<main>
+<style>
+  .hero { padding:36px 0 56px; position:relative; overflow:hidden; background:radial-gradient(500px 320px at 85% 30%, rgba(212,255,58,.12), transparent 70%), linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px) 0 0/32px 32px, linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px) 0 0/32px 32px, var(--bg); }
+  .hero-grid { display:grid; gap:44px; align-items:center; }
+  .hero-grid > *, .grid > *, .demo-grid > *, .price-grid > *, .contact-grid > * { min-width:0; }
+  .hero .actions { display:flex; flex-direction:column; gap:14px; margin:26px 0 8px; }
+  .phone-wrap { position:relative; max-width:310px; margin:0 auto; width:100%; }
+  .phone { background:#050505; border:10px solid #26262a; border-radius:38px; overflow:hidden; box-shadow:0 30px 60px rgba(0,0,0,.5), 0 0 0 1px #3a3a40; }
+  .phone-notch { height:22px; display:flex; justify-content:center; align-items:center; background:#fff; }
+  .phone-notch span { width:70px; height:16px; background:#050505; border-radius:0 0 12px 12px; margin-top:-6px; }
+  .mock { background:#fff; color:#111; padding:12px 12px 16px; }
+  .mock-title { font-weight:900; text-transform:uppercase; font-size:1rem; display:flex; justify-content:space-between; align-items:baseline; margin:2px 4px 10px; }
+  .mock-title small { font-size:.7rem; color:#777; font-weight:700; }
+  .mail { border:2px solid #111; border-radius:10px; padding:8px 10px; margin-bottom:8px; font-size:.78rem; line-height:1.35; }
+  .mail b { display:block; font-size:.84rem; }
+  .mail .row { display:flex; justify-content:space-between; gap:6px; align-items:center; margin-bottom:3px; }
+  .pill { font-size:.64rem; font-weight:900; text-transform:uppercase; letter-spacing:.04em; padding:2px 7px; border-radius:5px; background:#eee; white-space:nowrap; }
+  .pill.red { background:#ffe1de; color:#b3261e; }
+  .pill.lime { background:#d4ff3a; color:#111; }
+  .mail .ok { color:#3f6212; font-weight:800; }
+  .mail.urgent { border-color:#b3261e; box-shadow:3px 3px 0 #b3261e; }
+  .sticker { position:absolute; z-index:2; display:grid; place-items:center; text-align:center; font-weight:900; text-transform:uppercase; line-height:1.05; color:var(--ink); background:var(--lime); border-radius:50%; width:104px; height:104px; font-size:.78rem; transform:rotate(10deg); box-shadow:3px 3px 0 #000; border:2px solid var(--ink); }
+  .sticker b { display:block; font-size:1.2rem; }
+  .sticker-1 { top:-18px; right:-12px; }
+  .sticker-2 { bottom:34px; left:-20px; transform:rotate(-8deg); width:auto; height:auto; border-radius:8px; padding:8px 12px; background:#fff; }
+  .mock-note { text-align:center; font-size:.78rem; color:var(--muted); margin-top:12px; }
+</style>
+  <section class="hero" id="start">
+    <div class="wrap hero-grid">
+      <div>
+        <a class="back" href="/">← Webdesign Salzgitter</a><br>
+        <span class="eyebrow">Für Handwerksbetriebe</span>
+        <h1>Jede Anfrage sortiert. <span class="hl">Jede Antwort vorgeschrieben.</span></h1>
+        <p class="lead">Der Anfrage-Assistent liest neue Kundenmails, stellt Notfälle nach oben, erkennt fehlende Angaben und legt einen fertigen Antwortentwurf in Ihr Postfach. Sie prüfen und klicken auf Senden.</p>
+        <div class="actions">
+          <a class="btn btn-wa" href="#demo">Live-Demo ausprobieren</a>
+          <a class="btn btn-outline" href="#preis">Preis ansehen</a>
+        </div>
       </div>
-      <textarea id="in" aria-label="Kundenanfrage"></textarea>
-      <div class="cta" style="margin-top:12px"><button class="btn" id="go">Entwurf erstellen</button></div>
+      <div class="phone-wrap">
+        <div class="sticker sticker-1"><span><b>2.000 €</b>Festpreis</span></div>
+        <div class="phone" aria-label="Beispiel: sortierter Posteingang" role="img">
+          <div class="phone-notch"><span></span></div>
+          <div class="mock">
+            <div class="mock-title">Posteingang <small>sortiert</small></div>
+            <div class="mail urgent"><div class="row"><span class="pill red">Notfall</span><span class="ok">Entwurf ✓</span></div><b>Wasser läuft aus der Decke</b>Rückfrage: Telefonnummer</div>
+            <div class="mail"><div class="row"><span class="pill lime">Angebot</span><span class="ok">Entwurf ✓</span></div><b>Neues Bad, ca. 8 m²</b>Rückfrage: Fotos, Telefon</div>
+            <div class="mail"><div class="row"><span class="pill">Wartung</span><span class="ok">Entwurf ✓</span></div><b>Termin Gastherme</b>Rückfrage: Adresse</div>
+            <div class="mail"><div class="row"><span class="pill">Rechnung</span><span class="ok">Entwurf ✓</span></div><b>Frage zu Rechnung 1043</b>Alles da</div>
+          </div>
+        </div>
+        <div class="sticker sticker-2">Sie geben frei ✓</div>
+        <p class="mock-note">Beispiel mit erfundenen Anfragen</p>
+      </div>
     </div>
-    <div class="card" aria-live="polite">
-      <div id="tags"></div>
-      <div id="miss" class="note" style="margin-top:8px"></div>
-      <pre id="out">Der Entwurf erscheint hier.</pre>
+  </section>
+
+<style>
+  .trust { background:var(--bg); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+  .trust .wrap { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .trust-item { padding:22px 10px; text-align:center; }
+  .trust-item:nth-child(odd) { border-right:1px solid var(--line); }
+  .trust-item:nth-child(-n+2) { border-bottom:1px solid var(--line); }
+  .trust-item strong { display:block; font-size:clamp(1.25rem,6vw,1.7rem); line-height:1.1; font-weight:900; text-transform:uppercase; color:var(--lime); letter-spacing:-.02em; }
+  .trust-item span { font-size:.88rem; color:var(--muted); }
+  .marquee { background:var(--lime); color:var(--ink); overflow:hidden; border-bottom:2px solid var(--ink); }
+  .marquee-track { display:flex; width:max-content; animation:marquee 32s linear infinite; }
+  .marquee-track span { flex:none; padding:12px 0; font-weight:900; text-transform:uppercase; letter-spacing:.04em; white-space:nowrap; }
+  .marquee-track span::after { content:"✦"; margin:0 18px; }
+  @keyframes marquee { to { transform:translateX(-50%); } }
+</style>
+  <div class="trust">
+    <div class="wrap">
+      <div class="trust-item"><strong>2.000 €</strong><span>Festpreis, einmalig</span></div>
+      <div class="trust-item"><strong>~10 Tage</strong><span>bis zum Livegang</span></div>
+      <div class="trust-item"><strong>Nie</strong><span>automatisch gesendet</span></div>
+      <div class="trust-item"><strong>0 €</strong><span>Zinsen &amp; Mahngebühren</span></div>
     </div>
   </div>
-</section>
-
-<section id="paket">
-  <div class="kicker">Transparentes Paket</div>
-  <h2>Ein Festpreis ohne Kleingedrucktes.</h2>
-  <div class="price">
-    <div class="card">
-      <h3>Einrichtung „Anfrage-Assistent“</h3>
-      <div class="big">2.000 €</div><div class="note">netto, einmalig · Bezahlung in zwei Teilen: 50 % bei Auftrag, 50 % bei Abnahme</div>
-      <ul class="check">
-        <li>Analyse Ihrer typischen Anfragen (ca. 30 Min. Gespräch)</li>
-        <li>Kategorien, Pflichtangaben und Textbausteine in Ihrem Ton</li>
-        <li>Anbindung an Ihr bestehendes Postfach (IMAP), Entwürfe landen im Ordner „Entwürfe“</li>
-        <li>2 Wochen Testbetrieb mit Feinschliff</li>
-        <li>Kurzanleitung + 30-Minuten-Einweisung</li>
-        <li>Nachbesserung, bis die vereinbarten Kategorien zuverlässig funktionieren</li>
-      </ul>
-    </div>
-    <div class="card">
-      <h3>Optional: Betreuung</h3>
-      <div class="big" style="font-size:32px">149 €<span style="font-size:16px;font-weight:500"> / Monat netto</span></div>
-      <div class="note">monatlich kündbar</div>
-      <ul class="check"><li>Textanpassungen und neue Kategorien</li><li>Kontrolle, ob alles läuft</li></ul>
-      <h3 style="margin-top:18px">Nicht enthalten</h3>
-      <ul class="check no"><li>Automatisches Senden ohne Ihre Prüfung</li><li>Umsatz- oder Auftragsgarantien</li><li>Rechtsberatung</li></ul>
+  <div class="marquee" aria-label="Für Sanitär, Heizung, Elektro, Dach, Maler, Tischler">
+    <div class="marquee-track">
+      <span>Sanitär</span><span>Heizung</span><span>Elektro</span><span>Dach</span><span>Maler</span><span>Tischler</span>
+      <span aria-hidden="true">Sanitär</span><span aria-hidden="true">Heizung</span><span aria-hidden="true">Elektro</span><span aria-hidden="true">Dach</span><span aria-hidden="true">Maler</span><span aria-hidden="true">Tischler</span>
     </div>
   </div>
-</section>
 
-<section>
-  <div class="kicker">Ablauf</div>
-  <h2>In etwa 10 Werktagen live.</h2>
-  <div class="grid">
-    <div class="card"><div class="num">Tag 1</div><h3>Gespräch</h3><p>Wir gehen 20–30 Ihrer typischen Anfragen durch, anonymisiert oder als Beispiele.</p></div>
-    <div class="card"><div class="num">Tag 2–4</div><h3>Einrichtung</h3><p>Kategorien, Texte und Signatur werden eingerichtet. Sie bekommen eine Vorschau mit Beispielen.</p></div>
-    <div class="card"><div class="num">Tag 5–10</div><h3>Testbetrieb</h3><p>Der Assistent läuft mit echten Anfragen, Sie geben Feedback und wir schleifen nach.</p></div>
-    <div class="card"><div class="num">Abnahme</div><h3>Übergabe</h3><p>Einweisung, Kurzanleitung, Schlussrechnung.</p></div>
+<style>
+  .grid { display:grid; gap:16px; }
+  .card { background:var(--surface); border:2px solid var(--line); border-radius:var(--radius); padding:22px; }
+  section.alt .card { background:var(--surface-2); }
+  .card p { color:var(--muted); }
+  .card p:last-child { margin-bottom:0; }
+  .icon { width:48px; height:48px; border-radius:10px; background:var(--lime); color:var(--ink); display:grid; place-items:center; margin-bottom:14px; }
+  .icon svg { width:26px; height:26px; }
+  .icon.red { background:var(--red); }
+</style>
+  <section id="problem">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Das Problem</span>
+        <h2>Anfragen fressen den <span class="hl">Feierabend.</span></h2>
+      </div>
+      <div class="grid grid-3">
+        <div class="card"><div class="icon"><svg aria-hidden="true"><use href="#i-search"/></svg></div><h3>Ständig fehlt etwas</h3><p>Adresse, Fotos, Telefonnummer: Jede Rückfrage ist eine weitere Mail, die jemand schreiben muss.</p></div>
+        <div class="card"><div class="icon red"><svg aria-hidden="true"><use href="#i-alert"/></svg></div><h3>Dringendes geht unter</h3><p>Ein Rohrbruch landet zwischen Rechnungsfragen und Bewerbungen und wird vielleicht erst abends gesehen.</p></div>
+        <div class="card"><div class="icon"><svg aria-hidden="true"><use href="#i-clock"/></svg></div><h3>Immer die gleichen Texte</h3><p>Bestätigungen, Terminanfragen, „Wir melden uns“: Diese Texte werden jede Woche neu getippt.</p></div>
+      </div>
+    </div>
+  </section>
+
+<style>
+  .steps { list-style:none; padding:0; margin:0; counter-reset:step; display:grid; gap:16px; }
+  .steps li { counter-increment:step; position:relative; padding:22px 22px 22px 84px; border:2px solid var(--line); border-radius:var(--radius); background:var(--surface); }
+  section.alt .steps li { background:var(--surface-2); }
+  .steps li::before { content:"0" counter(step); position:absolute; left:20px; top:16px; font-size:2.4rem; font-weight:900; color:var(--lime); letter-spacing:-.04em; line-height:1; }
+  .steps h3 { margin-bottom:.25em; }
+  .steps p { color:var(--muted); margin:0; }
+  .steps .when { display:block; font-size:.75rem; font-weight:900; text-transform:uppercase; letter-spacing:.1em; color:var(--lime); margin-bottom:4px; }
+</style>
+  <section class="alt" id="loesung">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Die Lösung</span>
+        <h2>Sortieren. Lücken finden. <span class="hl">Entwurf schreiben.</span></h2>
+        <p class="lead">Sie arbeiten weiter in Ihrem gewohnten E-Mail-Programm, egal ob Outlook, Apple Mail oder Webmail.</p>
+      </div>
+      <ol class="steps">
+        <li><h3>Einordnen</h3><p>Störung, Angebot, Wartung, Rechnung, Bewerbung: Jede Mail bekommt eine Kategorie und eine Priorität. Notfälle stehen oben.</p></li>
+        <li><h3>Fehlendes erkennen</h3><p>Der Assistent prüft, was für die Kategorie gebraucht wird, und fragt im Entwurf direkt danach.</p></li>
+        <li><h3>Entwurf ins Postfach</h3><p>Die Antwort liegt im Ordner „Entwürfe“, in Ihrem Ton und mit Ihrer Signatur. Gesendet wird erst, wenn Sie klicken.</p></li>
+      </ol>
+    </div>
+  </section>
+
+<style>
+  .demo-grid { display:grid; gap:20px; }
+  .demo-card { background:#fff; border:2px solid var(--ink); border-radius:var(--radius); box-shadow:6px 6px 0 var(--ink); padding:20px; }
+  .demo-card h3 { text-transform:uppercase; font-size:1rem; letter-spacing:.04em; margin-bottom:12px; }
+  .samples { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px; }
+  .samples button { font:inherit; font-weight:800; font-size:.82rem; text-transform:uppercase; letter-spacing:.03em; color:var(--ink); background:var(--paper); border:2px solid var(--ink); border-radius:999px; padding:8px 14px; min-height:40px; cursor:pointer; }
+  .samples button:hover, .samples button[aria-pressed="true"] { background:var(--lime); }
+  textarea, input, select { width:100%; font:inherit; font-size:16px; color:var(--ink); background:#fff; border:2px solid var(--ink); border-radius:8px; padding:12px 14px; }
+  textarea { min-height:170px; resize:vertical; }
+  textarea:focus, input:focus, select:focus { outline:none; box-shadow:0 0 0 3px var(--lime); }
+  .demo-card .btn { width:100%; margin-top:12px; }
+  .tags { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px; }
+  .tag { font-size:.75rem; font-weight:900; text-transform:uppercase; letter-spacing:.06em; padding:4px 10px; border-radius:6px; background:var(--ink); color:var(--lime); }
+  .tag.hoch { background:#b3261e; color:#fff; }
+  .tag.niedrig { background:var(--paper-line); color:var(--ink); }
+  .miss { font-size:.95rem; color:var(--paper-muted); margin-bottom:10px; }
+  .draft { white-space:pre-wrap; background:var(--paper); border:2px dashed var(--ink); border-radius:10px; padding:14px; margin:0; font:inherit; font-size:.97rem; min-height:180px; }
+  .copy { margin-top:12px; display:inline-flex; align-items:center; gap:8px; font:inherit; font-weight:800; font-size:.85rem; text-transform:uppercase; background:none; border:0; color:var(--ink); text-decoration:underline; cursor:pointer; padding:8px 0; min-height:44px; }
+  .copy svg { width:18px; height:18px; }
+</style>
+  <section class="light" id="demo">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Live-Demo</span>
+        <h2>Probieren Sie es aus.</h2>
+        <p class="lead">Fügen Sie eine typische Kundenanfrage ein oder wählen Sie ein Beispiel. Die Demo läuft komplett in Ihrem Browser, es wird nichts gesendet oder gespeichert.</p>
+      </div>
+      <div class="demo-grid">
+        <div class="demo-card">
+          <h3>1 · Kundenanfrage</h3>
+          <div class="samples" id="samples">
+            <button type="button" data-s="0">Notfall</button><button type="button" data-s="1">Angebot</button><button type="button" data-s="2">Wartung</button><button type="button" data-s="3">Unklar</button>
+          </div>
+          <label for="in" class="muted" style="font-size:.9rem">Text der Anfrage</label>
+          <textarea id="in"></textarea>
+          <button class="btn btn-wa" id="go" type="button">Entwurf erstellen</button>
+        </div>
+        <div class="demo-card" aria-live="polite">
+          <h3>2 · Ergebnis</h3>
+          <div class="tags" id="tags"></div>
+          <div class="miss" id="miss"></div>
+          <pre class="draft" id="out">Der Entwurf erscheint hier.</pre>
+          <button class="copy" id="copy" type="button"><svg aria-hidden="true"><use href="#i-copy"/></svg>Entwurf kopieren</button>
+        </div>
+      </div>
+      <p class="muted" style="margin-top:22px;font-size:.92rem">Demo mit einem erfundenen Betrieb. Im echten Einsatz passen wir Kategorien, Texte und Signatur an Ihren Betrieb an.</p>
+    </div>
+  </section>
+
+<style>
+  .price-grid { display:grid; gap:30px 22px; }
+  .price-card { display:flex; flex-direction:column; position:relative; }
+  section.light .price-card { box-shadow:6px 6px 0 var(--ink); }
+  section.light .price-card.featured { background:var(--ink); color:var(--paper); border-color:var(--ink); box-shadow:6px 6px 0 var(--lime); }
+  section.light .price-card.featured h3, section.light .price-card.featured .price { color:var(--lime); }
+  section.light .price-card.featured p, section.light .price-card.featured .price small { color:#bdbdb5; }
+  section.light .price-card.featured .btn-wa { background:var(--lime); color:var(--ink); border-color:var(--lime); box-shadow:none; }
+  .badge { position:absolute; top:-16px; right:16px; background:var(--lime); color:var(--ink); font-size:.78rem; font-weight:900; text-transform:uppercase; padding:5px 12px; border-radius:6px; border:2px solid var(--ink); transform:rotate(3deg); }
+  .price { font-size:3rem; font-weight:900; line-height:1; margin:6px 0 4px; letter-spacing:-.03em; }
+  .price small { display:inline-block; white-space:nowrap; }
+  .price small { font-size:1rem; font-weight:700; }
+  .checks { list-style:none; padding:0; margin:0 0 22px; flex:1; }
+  .checks li { padding:6px 0 6px 28px; position:relative; }
+  .checks li::before { content:"✓"; position:absolute; left:0; top:6px; font-weight:900; color:#3f6212; }
+  .price-card.featured .checks li::before { color:var(--lime); }
+  .checks.no li::before { content:"✕"; color:#9a9a92; }
+  .price-card .btn { width:100%; }
+  .side { display:grid; gap:22px; align-content:start; }
+  .hint { border:2px dashed var(--ink); border-radius:12px; padding:14px 16px; font-size:.95rem; margin-top:28px; }
+</style>
+  <section class="light" id="preis">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Preis</span>
+        <h2>Ein Festpreis. Kein Kleingedrucktes.</h2>
+      </div>
+      <div class="price-grid">
+        <div class="card price-card featured">
+          <span class="badge">Einrichtung</span>
+          <h3>Anfrage-Assistent</h3>
+          <div class="price">2.000 € <small>netto, einmalig</small></div>
+          <p>Bezahlung in zwei Teilen: 50 % bei Auftrag, 50 % erst bei Abnahme.</p>
+          <ul class="checks">
+            <li>Analyse Ihrer typischen Anfragen (ca. 30 Min. Gespräch)</li>
+            <li>Bis zu 6 Kategorien mit Pflichtangaben und Textbausteinen in Ihrem Ton</li>
+            <li>Anbindung an Ihr bestehendes Postfach (IMAP), Entwürfe landen im Ordner „Entwürfe“</li>
+            <li>2 Wochen Testbetrieb mit Feinschliff</li>
+            <li>Kurzanleitung und 30-Minuten-Einweisung</li>
+            <li>Nachbesserung, bis die vereinbarten Kategorien zuverlässig funktionieren</li>
+          </ul>
+          <a class="btn btn-wa" href="#kontakt" data-topic="einrichtung"><svg aria-hidden="true"><use href="#i-mail"/></svg>Gespräch anfragen</a>
+        </div>
+        <div class="side">
+          <div class="card price-card">
+            <h3>Betreuung <span class="muted" style="font-weight:700">(optional)</span></h3>
+            <div class="price" style="font-size:2.2rem">149 € <small>/ Monat netto</small></div>
+            <p>Monatlich kündbar.</p>
+            <ul class="checks"><li>Textanpassungen und neue Kategorien</li><li>Regelmäßige Kontrolle, ob alles läuft</li></ul>
+          </div>
+          <div class="card price-card">
+            <h3>Nicht enthalten</h3>
+            <ul class="checks no" style="margin-bottom:0"><li>Automatisches Senden ohne Ihre Prüfung</li><li>Umsatz- oder Auftragsgarantien</li><li>Rechts- oder Steuerberatung</li></ul>
+          </div>
+        </div>
+      </div>
+      <p class="hint"><strong>Fair bezahlt:</strong> Es gibt keine Zinsen, keine Ratenaufschläge und keine Mahngebühren. Wenn es einmal knapp wird, sprechen wir darüber.</p>
+    </div>
+  </section>
+
+  <section id="ablauf">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Ablauf</span>
+        <h2>In etwa <span class="hl">10 Werktagen</span> live.</h2>
+      </div>
+      <ol class="steps steps-4">
+        <li><span class="when">Tag 1</span><h3>Gespräch</h3><p>Wir gehen 20–30 Ihrer typischen Anfragen durch, gern anonymisiert.</p></li>
+        <li><span class="when">Tag 2–4</span><h3>Einrichtung</h3><p>Kategorien, Texte und Signatur werden eingerichtet. Sie bekommen eine Vorschau mit Beispielen.</p></li>
+        <li><span class="when">Tag 5–10</span><h3>Testbetrieb</h3><p>Der Assistent läuft mit echten Anfragen. Sie geben Feedback, wir schleifen nach.</p></li>
+        <li><span class="when">Abnahme</span><h3>Übergabe</h3><p>Einweisung, Kurzanleitung und erst dann die Schlussrechnung.</p></li>
+      </ol>
+    </div>
+  </section>
+
+<style>
+  .faq { display:grid; gap:12px; max-width:800px; }
+  details { background:#fff; border:2px solid var(--ink); border-radius:12px; }
+  summary { cursor:pointer; list-style:none; padding:18px 52px 18px 20px; font-weight:800; position:relative; }
+  summary::-webkit-details-marker { display:none; }
+  summary::after { content:"+"; position:absolute; right:20px; top:50%; transform:translateY(-50%); font-size:1.6rem; font-weight:900; }
+  details[open] summary::after { content:"–"; }
+  details .answer { padding:0 20px 18px; color:var(--paper-muted); }
+  details .answer p:last-child { margin-bottom:0; }
+</style>
+  <section class="light" id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">FAQ</span>
+        <h2>Ehrliche Antworten.</h2>
+      </div>
+      <div class="faq">
+        <details><summary>Haben Sie schon Referenzkunden?</summary><div class="answer"><p>Ich baue dieses Angebot gerade neu auf und habe deshalb noch keine Referenzen. Statt Logos zeige ich Ihnen die Live-Demo und richte im Testbetrieb alles an Ihren echten Anfragen aus. Die zweite Hälfte zahlen Sie erst bei Abnahme.</p></div></details>
+        <details><summary>Sendet das System selbstständig Mails?</summary><div class="answer"><p>Nein. Jeder Text ist ein Entwurf. Sie oder Ihr Büro lesen ihn und klicken selbst auf „Senden“.</p></div></details>
+        <details><summary>Was passiert mit den Daten meiner Kunden?</summary><div class="answer"><p>In der Grundversion arbeitet der Assistent mit festen Regeln und Ihren Textbausteinen, Anfragen gehen an keinen KI-Dienst. Vor dem Start schließen wir einen Vertrag zur Auftragsverarbeitung (AVV) ab. Eine KI-Formulierung gibt es nur, wenn Sie das ausdrücklich wollen.</p></div></details>
+        <details><summary>Was, wenn eine Anfrage falsch einsortiert wird?</summary><div class="answer"><p>Das kommt vor, besonders am Anfang. Sie sehen es im Entwurf und passen ihn an. Im Testbetrieb verbessern wir die Erkennung anhand genau solcher Fälle.</p></div></details>
+        <details><summary>Brauche ich neue Software?</summary><div class="answer"><p>Nein. Sie arbeiten weiter in Ihrem E-Mail-Programm. Ihr Postfach muss IMAP unterstützen, das können fast alle. Abschalten können Sie den Assistenten jederzeit, indem Sie das App-Passwort widerrufen.</p></div></details>
+        <details><summary>Gibt es Zinsen, Ratenaufschläge oder Mahngebühren?</summary><div class="answer"><p>Nein. Es gibt einen Festpreis in zwei Teilzahlungen, ohne Zinsen und ohne Aufschläge.</p></div></details>
+        <details><summary>Für welche Betriebe passt das?</summary><div class="answer"><p>Für Handwerksbetriebe mit regelmäßigen schriftlichen Anfragen, ab etwa 5–10 pro Woche. Mit angepassten Kategorien passt es auch für Praxen, Nachhilfe-Institute und lokale Dienstleister. Wenn Ihre Kunden fast nur anrufen, lohnt es sich eher nicht, und das sage ich Ihnen dann auch.</p></div></details>
+      </div>
+    </div>
+  </section>
+
+<style>
+  .cta-band { background:var(--lime); color:var(--ink); padding:52px 0; }
+  .cta-band .wrap { display:grid; gap:22px; align-items:center; }
+  .cta-band h2 { margin:0 0 8px; }
+  .cta-band p { margin:0; font-weight:600; }
+  .cta-band .btn-wa { background:var(--ink); color:var(--lime); border-color:var(--ink); justify-self:start; box-shadow:4px 4px 0 rgba(0,0,0,.3); }
+</style>
+  <section class="cta-band">
+    <div class="wrap">
+      <div>
+        <h2>15 Minuten. Dann wissen Sie es.</h2>
+        <p>Wir schauen uns gemeinsam 3–4 Ihrer typischen Anfragen an. Unverbindlich und ohne Verkaufsdruck.</p>
+      </div>
+      <a class="btn btn-wa" href="#kontakt"><svg aria-hidden="true"><use href="#i-mail"/></svg>Gespräch anfragen</a>
+    </div>
+  </section>
+
+<style>
+  .contact { background:var(--surface); }
+  .contact-grid { display:grid; gap:32px; align-items:start; }
+  .contact .small { font-size:.95rem; color:var(--muted); }
+  .form-card { background:var(--paper); color:var(--ink); border-radius:var(--radius); padding:24px; border:2px solid var(--ink); box-shadow:8px 8px 0 var(--lime); }
+  .form-card h3 { margin-bottom:16px; text-transform:uppercase; font-size:1.3rem; }
+  .form-card a { color:var(--ink); }
+  .field { display:grid; gap:6px; margin-bottom:14px; }
+  .field label { font-weight:700; font-size:.95rem; }
+  .field .opt { font-weight:400; color:var(--paper-muted); }
+  .field textarea { min-height:120px; }
+  .hp { position:absolute !important; left:-9999px !important; width:1px; height:1px; overflow:hidden; }
+  .form-note { font-size:.85rem; color:var(--paper-muted); margin:4px 0 14px; }
+  .btn-submit { width:100%; background:var(--ink); color:var(--lime); border-color:var(--ink); }
+  .btn-submit:hover { transform:translate(-2px,-2px); box-shadow:4px 4px 0 rgba(11,11,12,.3); }
+  .btn-submit[disabled] { opacity:.7; cursor:wait; }
+  .form-status { margin:14px 0 0; padding:12px 14px; border-radius:8px; font-weight:700; font-size:.95rem; }
+  .form-status.ok { background:#dcfce7; color:#14532d; }
+  .form-status.err { background:#fee2e2; color:#7f1d1d; }
+  .form-status a { color:inherit; }
+  .contact-list { list-style:none; padding:0; margin:22px 0 0; display:grid; gap:10px; }
+  .contact-list li { padding-left:28px; position:relative; color:var(--muted); }
+  .contact-list li::before { content:"→"; position:absolute; left:0; color:var(--lime); font-weight:900; }
+</style>
+  <section class="contact" id="kontakt">
+    <div class="wrap contact-grid">
+      <div>
+        <span class="eyebrow">Kontakt</span>
+        <h2>Kurzes Gespräch <span class="hl">anfragen.</span></h2>
+        <p class="lead">Schreiben Sie mir kurz, wann Sie gut erreichbar sind. Ich melde mich persönlich, meist am selben oder nächsten Werktag.</p>
+        <ul class="contact-list">
+          <li>15 Minuten, telefonisch oder bei Ihnen vor Ort im Raum Salzgitter/Braunschweig</li>
+          <li>Wir schauen uns echte Beispiele aus Ihrem Alltag an</li>
+          <li>Passt es nicht, sage ich Ihnen das ehrlich</li>
+        </ul>
+        <p class="small" style="margin-top:22px">Lieber direkt per E-Mail? <a href="mailto:kontakt@salzgitter-webdesign.de" style="color:var(--lime)">kontakt@salzgitter-webdesign.de</a></p>
+      </div>
+      <form class="form-card" id="contact-form" action="https://formsubmit.co/kontakt@salzgitter-webdesign.de" method="POST" novalidate>
+        <h3>Gespräch anfragen</h3>
+        <div class="field"><label for="f-name">Ihr Name</label><input id="f-name" name="name" type="text" autocomplete="name" required maxlength="100"></div>
+        <div class="field"><label for="f-betrieb">Betrieb <span class="opt">(Name und Ort)</span></label><input id="f-betrieb" name="betrieb" type="text" autocomplete="organization" required maxlength="150" placeholder="z. B. Muster Haustechnik, Salzgitter"></div>
+        <div class="field"><label for="f-email">E-Mail-Adresse</label><input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="150"></div>
+        <div class="field"><label for="f-tel">Telefon <span class="opt">(optional, für den Rückruf)</span></label><input id="f-tel" name="telefon" type="tel" autocomplete="tel" inputmode="tel" maxlength="40"></div>
+        <div class="field"><label for="f-msg">Nachricht <span class="opt">(optional)</span></label><textarea id="f-msg" name="nachricht" maxlength="2000" placeholder="z. B. Wie viele Anfragen kommen pro Woche? Wann passt ein Rückruf?"></textarea></div>
+        <div class="hp" aria-hidden="true"><label for="f-hp">Bitte leer lassen</label><input id="f-hp" name="_honey" type="text" tabindex="-1" autocomplete="off"></div>
+        <input type="hidden" name="_subject" value="Neue Anfrage: Anfrage-Assistent">
+        <input type="hidden" name="_template" value="table">
+        <p class="form-note">Ihre Angaben nutze ich nur, um Ihre Anfrage zu beantworten. Mehr dazu in der <a href="/impressum.html#datenschutz">Datenschutzerklärung</a>.</p>
+        <button class="btn btn-submit" type="submit">Anfrage senden</button>
+        <p class="form-status" id="form-status" role="status" aria-live="polite" hidden></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<style>
+  footer { background:#000; color:#8a8a85; padding:52px 0 40px; font-size:.92rem; border-top:2px solid var(--lime); }
+  footer a { color:#e7e7e2; text-decoration:none; }
+  footer a:hover { color:var(--lime); }
+  .foot-grid { display:grid; gap:28px; margin-bottom:32px; }
+  .foot-grid h4 { color:var(--lime); font-size:.78rem; text-transform:uppercase; letter-spacing:.14em; margin:0 0 12px; }
+  .foot-grid ul { list-style:none; margin:0; padding:0; display:grid; gap:8px; }
+  .foot-brand { color:#fff; font-weight:900; text-transform:uppercase; font-size:1.2rem; margin-bottom:6px; }
+  .foot-bottom { border-top:1px solid #222; padding-top:20px; display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px 20px; }
+  .fab { position:fixed; right:16px; bottom:16px; z-index:20; width:58px; height:58px; border-radius:14px; background:var(--lime); color:var(--ink); border:2px solid var(--ink); display:grid; place-items:center; box-shadow:3px 3px 0 #000; opacity:0; transform:translateY(20px); pointer-events:none; transition:opacity .2s ease, transform .2s ease; }
+  .fab.show { opacity:1; transform:none; pointer-events:auto; }
+  .fab svg { width:28px; height:28px; }
+  [hidden] { display:none !important; }
+  @media (min-width:640px) {
+    .hero .actions { flex-direction:row; flex-wrap:wrap; }
+    .grid-3 { grid-template-columns:repeat(2,1fr); }
+    .trust .wrap { grid-template-columns:repeat(4,1fr); }
+    .trust-item, .trust-item:nth-child(odd), .trust-item:nth-child(-n+2) { border:0; border-right:1px solid var(--line); }
+    .trust-item:last-child { border-right:0; }
+    .foot-grid { grid-template-columns:repeat(2,1fr); }
+    .steps-4 { grid-template-columns:repeat(2,1fr); }
+  }
+  @media (min-width:900px) {
+    section { padding:96px 0; }
+    .hero { padding:64px 0 96px; }
+    .hero-grid { grid-template-columns:1.35fr 1fr; }
+    h1 { font-size:min(4.6vw, 3.7rem); }
+    .top nav { display:flex; }
+    .grid-3 { grid-template-columns:repeat(3,1fr); }
+    .steps { grid-template-columns:repeat(3,1fr); gap:20px; }
+    .steps-4 { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .demo-grid { grid-template-columns:1fr 1fr; }
+    .price-grid { grid-template-columns:1.2fr 1fr; }
+    .contact-grid { grid-template-columns:1fr 1.1fr; gap:56px; }
+    .cta-band .wrap { grid-template-columns:1fr auto; }
+    .foot-grid { grid-template-columns:1.4fr 1fr 1fr 1fr; }
+    .fab { display:none; }
+  }
+  @media (min-width:1100px) { .steps-4 { grid-template-columns:repeat(4,minmax(0,1fr)); } }
+  .steps li { min-width:0; }
+  @media (max-width:459px) {
+    header.top .btn-sm { display:none; }
+    .logo { font-size:.95rem; gap:8px; }
+    .logo svg { width:30px; height:30px; }
+    .sticker-1 { right:-4px; }
+    .sticker-2 { left:-6px; }
+    .steps li { padding-left:72px; }
+  }
+  @media (prefers-reduced-motion:reduce) {
+    html { scroll-behavior:auto; }
+    * { transition:none !important; }
+    .marquee-track { animation:none; flex-wrap:wrap; width:auto; justify-content:center; padding:0 12px; }
+    .marquee-track [aria-hidden="true"] { display:none; }
+  }
+</style>
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">Webdesign Salzgitter</div>
+        <p style="margin:0">Webseiten für kleine Läden und der Anfrage-Assistent für Handwerksbetriebe. Aus Salzgitter.</p>
+      </div>
+      <div>
+        <h4>Anfrage-Assistent</h4>
+        <ul>
+          <li><a href="#loesung">Lösung</a></li>
+          <li><a href="#demo">Live-Demo</a></li>
+          <li><a href="#preis">Preis</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Webdesign</h4>
+        <ul>
+          <li><a href="/">Startseite</a></li>
+          <li><a href="/#preise">Webseiten-Pakete</a></li>
+          <li><a href="#kontakt">Kontakt</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Rechtliches</h4>
+        <ul>
+          <li><a href="/impressum.html">Impressum</a></li>
+          <li><a href="/impressum.html#datenschutz">Datenschutz</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="year">2026</span> Webdesign Salzgitter</span>
+      <span>Keine Cookies, kein Tracking.</span>
+    </div>
   </div>
-</section>
+</footer>
 
-<section>
-  <div class="kicker">Ehrliche Antworten</div>
-  <h2>Häufige Fragen</h2>
-  <details><summary>Haben Sie schon Referenzkunden?</summary><p>Ich baue dieses Angebot gerade neu auf und habe deshalb noch keine Referenzen. Statt Logos zeige ich Ihnen die Live-Demo und richte im Testbetrieb alles an Ihren echten Anfragen aus. Bezahlt wird der zweite Teil erst bei Abnahme.</p></details>
-  <details><summary>Sendet das System selbstständig Mails?</summary><p>Nein. Jeder Text ist ein Entwurf. Sie oder Ihr Büro lesen ihn und klicken selbst auf „Senden“.</p></details>
-  <details><summary>Was passiert mit den Daten meiner Kunden?</summary><p>In der Grundversion arbeitet der Assistent mit festen Regeln und Textbausteinen, Anfragen gehen dabei an keinen KI-Dienst. Eine optionale KI-Formulierung schalten wir nur ein, wenn Sie das möchten und ein Auftragsverarbeitungsvertrag (AVV) besteht. Vor dem Start schließen wir ebenfalls einen AVV ab.</p></details>
-  <details><summary>Was, wenn eine Anfrage falsch einsortiert wird?</summary><p>Das kommt vor, besonders am Anfang. Sie sehen es im Entwurf und passen ihn an. Im Testbetrieb verbessern wir die Erkennung anhand solcher Fälle.</p></details>
-  <details><summary>Brauche ich neue Software?</summary><p>Nein. Sie arbeiten weiter in Ihrem E-Mail-Programm, also Outlook, Apple Mail, Thunderbird oder Webmail. Ihr Postfach muss IMAP unterstützen, das können fast alle.</p></details>
-  <details><summary>Gibt es Zinsen, Ratenaufschläge oder Mahngebühren?</summary><p>Nein. Es gibt einen Festpreis in zwei Teilzahlungen, ohne Zinsen und ohne Aufschläge. Wenn es einmal knapp wird, sprechen wir darüber.</p></details>
-  <details><summary>Für welche Betriebe passt das?</summary><p>Für Handwerksbetriebe mit regelmäßigen schriftlichen Anfragen, ab etwa 5–10 pro Woche. Mit angepassten Kategorien passt es auch für Praxen, Nachhilfeinstitute und lokale Dienstleister.</p></details>
-</section>
-
-<section id="kontakt">
-  <div class="kicker">Kontakt</div>
-  <h2>15 Minuten, und Sie wissen, ob es für Sie passt.</h2>
-  <p class="lead">Wir schauen uns gemeinsam ein paar Ihrer typischen Anfragen an. Unverbindlich und ohne Verkaufsdruck.</p>
-  <div class="cta"><a class="btn" id="mail" href="#">Kurzes Gespräch anfragen</a></div>
-  <p class="note">Dion Ahmad · Webdesign Salzgitter · <a href="mailto:kontakt@salzgitter-webdesign.de">kontakt@salzgitter-webdesign.de</a> · <a href="https://salzgitter-webdesign.de">salzgitter-webdesign.de</a></p>
-</section>
-</div>
-
-<footer><div class="wrap">
-  Webdesign Salzgitter · <a href="/impressum.html" id="impressum">Impressum</a> · <a href="/impressum.html#datenschutz" id="datenschutz">Datenschutz</a> ·
-  Alle Beispiele auf dieser Seite sind fiktiv.
-</div></footer>
+<a class="fab" id="fab" href="#kontakt" aria-label="Gespräch anfragen"><svg aria-hidden="true"><use href="#i-mail"/></svg></a>
 
 <script>
-// ===== Vor dem Veröffentlichen anpassen =====
-const CONTACT_EMAIL = "kontakt@salzgitter-webdesign.de";
-const IMPRESSUM_URL = "/impressum.html", DATENSCHUTZ_URL = "/impressum.html#datenschutz";
-// ============================================
+(function () {
+  "use strict";
+  const EMAIL = "kontakt@salzgitter-webdesign.de";
+  const FORM_ENDPOINT = "https://formsubmit.co/ajax/kontakt@salzgitter-webdesign.de";
+  const $ = id => document.getElementById(id);
 
-document.getElementById("mail").href = "mailto:" + CONTACT_EMAIL +
-  "?subject=" + encodeURIComponent("Anfrage-Assistent – kurzes Gespräch") +
-  "&body=" + encodeURIComponent("Guten Tag Herr Ahmad,\n\nich interessiere mich für den Anfrage-Assistenten.\nBetrieb:\nTelefon:\nPassende Zeiten:\n\nViele Grüße");
-document.getElementById("impressum").href = IMPRESSUM_URL;
-document.getElementById("datenschutz").href = DATENSCHUTZ_URL;
+  // ---------- Live-Demo (läuft nur im Browser) ----------
+  const LABELS = { telefon: "eine Telefonnummer für Rückfragen", adresse: "die Adresse des Einsatzortes", wunschtermin: "Ihre Wunschtermine", fotos: "1–3 Fotos der Situation", beschreibung: "eine kurze Beschreibung der Arbeiten" };
+  const CATS = {
+    stoerung: { label: "Störung / Notfall", prio: "hoch", kw: ["störung","defekt","kaputt","rohrbruch","tropft","undicht","leck","fällt aus","geht nicht","fehlermeldung","keine heizung","kein warmwasser","verstopft"], req: ["telefon","adresse"],
+      t: "vielen Dank für Ihre Nachricht – wir kümmern uns darum.\n\n{M}Bei akuter Gefahr (z. B. Gasgeruch) verlassen Sie bitte das Gebäude und rufen den Notruf bzw. den Störungsdienst Ihres Versorgers an.\n\nWir melden uns schnellstmöglich telefonisch bei Ihnen." },
+    angebot: { label: "Angebotsanfrage", prio: "normal", kw: ["angebot","kostenvoranschlag","was kostet","preis","bad","sanierung","wärmepumpe","austausch","erneuern","modernisier","umbau"], req: ["adresse","beschreibung","fotos","telefon"],
+      t: "vielen Dank für Ihre Anfrage.\n\n{M}Anschließend vereinbaren wir gern einen Besichtigungstermin und erstellen Ihnen ein transparentes, unverbindliches Angebot." },
+    wartung: { label: "Wartung / Termin", prio: "normal", kw: ["wartung","termin","inspektion","jährlich","service","prüfung","entlüften","reinigung"], req: ["adresse","wunschtermin","telefon"],
+      t: "vielen Dank – eine Wartung planen wir gern für Sie ein.\n\n{M}Wir bestätigen Ihnen den Termin anschließend verbindlich." },
+    sonstiges: { label: "Sonstiges", prio: "niedrig", kw: [], req: [], t: "vielen Dank für Ihre Nachricht. Wir haben sie erhalten und melden uns zeitnah bei Ihnen." }
+  };
+  const URGENT = ["rohrbruch","wasser läuft","notfall","keine heizung","heizung aus","kein warmwasser","gasgeruch","dringend"];
+  const SAMPLES = [
+    "Hallo, im Bad oben tropft es durch die Decke, ich glaube ein Rohrbruch. Bitte dringend melden! Lindenweg 12, 38226 Salzgitter.",
+    "Guten Tag, was kostet ungefähr eine neue Wärmepumpe für unser Einfamilienhaus?",
+    "Moin, ich hätte gern einen Termin für die jährliche Wartung unserer Gastherme, am besten nächste Woche vormittags. Tel 0151 2345678",
+    "Haben Sie zwischen den Jahren geöffnet?"
+  ];
+  const HAS = {
+    telefon: t => /(?:\+49|\b0)[\d\s\/()\-]{6,}\d/.test(t),
+    adresse: t => /\b\d{5}\b|(straße|strasse|str\.|weg|allee|platz|ring|gasse)\s*\d+/i.test(t),
+    wunschtermin: t => /\b\d{1,2}\.\d{1,2}\.|montag|dienstag|mittwoch|donnerstag|freitag|samstag|morgen|nächste[nr]? woche|vormittag|nachmittag|kw\s?\d/i.test(t),
+    fotos: t => /foto|bild|anbei|anhang/i.test(t),
+    beschreibung: t => t.trim().length >= 120
+  };
+  function run() {
+    const text = $("in").value, low = text.toLowerCase();
+    if (!text.trim()) { $("tags").textContent = ""; $("miss").textContent = ""; $("out").textContent = "Bitte zuerst eine Anfrage eingeben."; return; }
+    let best = "sonstiges", score = 0;
+    for (const k in CATS) { const s = CATS[k].kw.reduce((a, w) => a + low.split(w).length - 1, 0); if (s > score) { best = k; score = s; } }
+    const c = CATS[best], prio = URGENT.some(w => low.includes(w)) ? "hoch" : c.prio;
+    const miss = c.req.filter(f => !HAS[f](text));
+    const M = miss.length ? "Damit wir Ihnen schnell und verbindlich weiterhelfen können, benötigen wir noch:\n" + miss.map(f => "- " + LABELS[f]).join("\n") + "\n\n" : "";
+    const tags = $("tags"); tags.textContent = "";
+    [[c.label, ""], ["Priorität: " + prio, prio]].forEach(([txt, cls]) => { const s = document.createElement("span"); s.className = "tag " + cls; s.textContent = txt; tags.appendChild(s); });
+    $("miss").textContent = miss.length ? "Fehlt: " + miss.map(f => LABELS[f]).join(", ") : "Alle nötigen Angaben vorhanden.";
+    $("out").textContent = "Guten Tag,\n\n" + c.t.replace("{M}", M) + "\n\nMit freundlichen Grüßen\nIhr Team der Muster Haustechnik (Beispiel)";
+  }
+  $("go").addEventListener("click", run);
+  document.querySelectorAll("#samples button").forEach(b => b.addEventListener("click", () => {
+    document.querySelectorAll("#samples button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+    $("in").value = SAMPLES[+b.dataset.s]; run();
+  }));
+  $("copy").addEventListener("click", async () => {
+    const btn = $("copy"), label = btn.lastChild;
+    try { await navigator.clipboard.writeText($("out").textContent); label.nodeValue = "Kopiert ✓"; }
+    catch (e) { label.nodeValue = "Kopieren nicht möglich"; }
+    setTimeout(() => { label.nodeValue = "Entwurf kopieren"; }, 2000);
+  });
+  $("in").value = SAMPLES[0];
+  document.querySelector('#samples button[data-s="0"]').setAttribute("aria-pressed", "true");
+  run();
 
-const LABELS = {telefon:"Telefonnummer", adresse:"Adresse des Einsatzortes", wunschtermin:"Wunschtermine", fotos:"1–3 Fotos", beschreibung:"kurze Beschreibung der Arbeiten"};
-const CATS = {
-  stoerung:{label:"Störung / Notfall", prio:"hoch", kw:["störung","defekt","kaputt","rohrbruch","tropft","undicht","leck","fällt aus","geht nicht","fehlermeldung","keine heizung","kein warmwasser","verstopft"], req:["telefon","adresse"],
-    t:"vielen Dank für Ihre Nachricht – wir kümmern uns darum.\n\n{M}Bei akuter Gefahr (z. B. Gasgeruch) verlassen Sie bitte das Gebäude und rufen den Notruf bzw. den Störungsdienst Ihres Versorgers an.\n\nWir melden uns schnellstmöglich telefonisch bei Ihnen."},
-  angebot:{label:"Angebotsanfrage", prio:"normal", kw:["angebot","kostenvoranschlag","was kostet","preis","bad","sanierung","wärmepumpe","austausch","erneuern","modernisier","umbau"], req:["adresse","beschreibung","fotos","telefon"],
-    t:"vielen Dank für Ihre Anfrage.\n\n{M}Anschließend vereinbaren wir gern einen Besichtigungstermin und erstellen Ihnen ein transparentes, unverbindliches Angebot."},
-  wartung:{label:"Wartung / Termin", prio:"normal", kw:["wartung","termin","inspektion","jährlich","service","prüfung","entlüften","reinigung"], req:["adresse","wunschtermin","telefon"],
-    t:"vielen Dank – eine Wartung planen wir gern für Sie ein.\n\n{M}Wir bestätigen Ihnen den Termin anschließend verbindlich."},
-  sonstiges:{label:"Sonstiges", prio:"niedrig", kw:[], req:[], t:"vielen Dank für Ihre Nachricht. Wir haben sie erhalten und melden uns zeitnah bei Ihnen."}
-};
-const URGENT = ["rohrbruch","wasser läuft","notfall","keine heizung","heizung aus","kein warmwasser","gasgeruch","dringend"];
-const SAMPLES = [
-  "Hallo, im Bad oben tropft es durch die Decke, ich glaube ein Rohrbruch. Bitte dringend melden! Lindenweg 12, 38226 Salzgitter.",
-  "Guten Tag, was kostet ungefähr eine neue Wärmepumpe für unser Einfamilienhaus?",
-  "Moin, ich hätte gern einen Termin für die jährliche Wartung unserer Gastherme, am besten nächste Woche vormittags. Tel 0151 2345678",
-  "Haben Sie zwischen den Jahren geöffnet?"
-];
-const has = {
-  telefon:t=>/(?:\+49|\b0)[\d\s\/()\-]{6,}\d/.test(t),
-  adresse:t=>/\b\d{5}\b|(straße|strasse|str\.|weg|allee|platz|ring|gasse)\s*\d+/i.test(t),
-  wunschtermin:t=>/\b\d{1,2}\.\d{1,2}\.|montag|dienstag|mittwoch|donnerstag|freitag|samstag|morgen|nächste[nr]? woche|vormittag|nachmittag|kw\s?\d/i.test(t),
-  fotos:t=>/foto|bild|anbei|anhang/i.test(t),
-  beschreibung:t=>t.trim().length>=120
-};
-const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-function run(){
-  const text = document.getElementById("in").value, low = text.toLowerCase();
-  if(!text.trim()){ document.getElementById("out").textContent = "Bitte zuerst eine Anfrage eingeben."; return; }
-  let best = "sonstiges", score = 0;
-  for (const [k,c] of Object.entries(CATS)) { const s = c.kw.reduce((a,w)=>a+low.split(w).length-1,0); if (s>score){best=k;score=s;} }
-  const c = CATS[best]; let prio = URGENT.some(w=>low.includes(w)) ? "hoch" : c.prio;
-  const miss = c.req.filter(f=>!has[f](text));
-  const M = miss.length ? "Damit wir Ihnen schnell und verbindlich weiterhelfen können, benötigen wir noch:\n" + miss.map(f=>"- "+LABELS[f]).join("\n") + "\n\n" : "";
-  document.getElementById("tags").innerHTML = `<span class="tag">${esc(c.label)}</span><span class="tag ${prio}">Priorität: ${prio}</span>`;
-  document.getElementById("miss").textContent = miss.length ? "Fehlt: " + miss.map(f=>LABELS[f]).join(", ") : "Alle nötigen Angaben vorhanden.";
-  document.getElementById("out").textContent = "Guten Tag,\n\n" + c.t.replace("{M}", M) + "\n\nMit freundlichen Grüßen\nIhr Team der Muster Haustechnik (Demo)";
-}
-document.getElementById("go").onclick = run;
-document.querySelectorAll(".samples button").forEach(b => b.onclick = () => { document.getElementById("in").value = SAMPLES[+b.dataset.s]; run(); });
-document.getElementById("in").value = SAMPLES[0]; run();
+  // ---------- Kontaktformular (FormSubmit, wie auf der Startseite) ----------
+  const form = $("contact-form"), status = $("form-status");
+  const mailHint = () => ' Schreiben Sie mir gern direkt an <a href="mailto:' + EMAIL + '">' + EMAIL + "</a>.";
+  function showStatus(ok, html) { status.hidden = false; status.className = "form-status " + (ok ? "ok" : "err"); status.innerHTML = html; }
+  form.addEventListener("submit", async ev => {
+    ev.preventDefault();
+    const invalid = ["f-name", "f-betrieb", "f-email"].map($).find(f => !f.checkValidity());
+    if (invalid) {
+      showStatus(false, invalid.id === "f-email" ? "Bitte geben Sie eine gültige E-Mail-Adresse ein." : "Bitte füllen Sie Name, Betrieb und E-Mail aus.");
+      invalid.focus(); return;
+    }
+    const data = Object.fromEntries(new FormData(form).entries());
+    const btn = form.querySelector('button[type="submit"]');
+    btn.disabled = true; btn.textContent = "Wird gesendet …";
+    try {
+      const res = await fetch(FORM_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(data) });
+      const json = await res.json().catch(() => ({}));
+      if (res.ok && String(json.success) === "true") { form.reset(); showStatus(true, "Danke! Ihre Anfrage ist angekommen. Ich melde mich persönlich bei Ihnen."); }
+      else showStatus(false, "Das hat leider nicht geklappt." + mailHint());
+    } catch (e) {
+      showStatus(false, "Keine Verbindung. Bitte versuchen Sie es gleich noch einmal." + mailHint());
+    } finally { btn.disabled = false; btn.textContent = "Anfrage senden"; }
+  });
+
+  // ---------- Kleinigkeiten ----------
+  $("year").textContent = new Date().getFullYear();
+  const fab = $("fab"), hero = $("start"), contact = $("kontakt");
+  if ("IntersectionObserver" in window) {
+    let heroVisible = true, contactVisible = false;
+    const update = () => fab.classList.toggle("show", !heroVisible && !contactVisible);
+    const heroObs = new IntersectionObserver(e => { heroVisible = e[0].isIntersecting; update(); });
+    const contactObs = new IntersectionObserver(e => { contactVisible = e[0].isIntersecting; update(); });
+    heroObs.observe(hero); contactObs.observe(contact);
+  } else fab.hidden = true;
+})();
 </script>
 </body>
 </html>
